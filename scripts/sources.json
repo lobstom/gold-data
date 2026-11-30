@@ -616,7 +616,7 @@
       "topic": "Markets",
       "type": "rss",
       "arg": "https://thierryvonarvy.substack.com/feed"
-    }
+    },{"id": "midwesterndoctor", "name": "Midwestern Doctor", "topic": "Health", "type": "rss", "arg": "https://www.midwesterndoctor.com/feed", "desc": "A Midwestern Doctor's The Forgotten Side of Medicine: pharmaceutical corruption and remarkable therapies lost to time."}
   ],
   "vf": [
     {"id": "fittowork", "name": "Fit to Work", "topic": "Training", "type": "rss", "arg": "https://lokifit.com/rss/", "desc": "Fitness, strength and nutrition advice from the Fit to Work newsletter."},
@@ -752,6 +752,6 @@
         "type": "rss",
         "arg": "https://breakingmuscle.com/feed",
         "desc": "Training, strength and fitness articles from Breaking Muscle."
-    }
+    },{"id": "midwesterndoctor", "name": "Midwestern Doctor", "topic": "Health", "type": "rss", "arg": "https://www.midwesterndoctor.com/feed", "desc": "Deep-dive health essays from A Midwestern Doctor's The Forgotten Side of Medicine."}
   ]
 }
