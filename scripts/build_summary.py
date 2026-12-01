@@ -119,7 +119,7 @@ def main():
         return [byid[i] for i in ids if i in byid]
 
     groups = [
-        ("Money", take(["gold", "silver", "usd", "dxy"])),
+        ("Money", take(["gold", "silver", "usd", "dxy", "m2v"])),
         ("Commodities and energy", take(["copper", "uranium", "wti", "brent", "gas", "ttf", "coal", "lumber", "elec"])),
         ("Housing", take(["housing", "cshomegold"])),
         ("Markets", take(["sp500", "dow", "zn", "zb", "ahe", "m2"])),
