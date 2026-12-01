@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo('America/Los_Angeles')
 REQUIRED = {'gold','silver','uranium','wti','brent','gas','ttf','coal','elec','housing','m2','debt','ahe','sp500','dow','mortgage','fedfunds','ust10','real10'}
-FRED = {'housing':'MSPUS','m2':'M2SL','debt':'GFDEBTN','ahe':'AHETPI','sp500':'SP500','dow':'DJIA','mortgage':'MORTGAGE30US','fedfunds':'FEDFUNDS','ust10':'DGS10','real10':'DFII10','curve':'T10Y2Y','credit':'TCMDO / GDP','cpi':'CPIAUCNS'}
+FRED = {'housing':'MSPUS','m2':'M2SL','debt':'GFDEBTN','ahe':'AHETPI','sp500':'SP500','dow':'DJIA','mortgage':'MORTGAGE30US','fedfunds':'FEDFUNDS','ust10':'DGS10','real10':'DFII10','curve':'T10Y2Y','credit':'TCMDO / GDP','m2v':'M2V','cpi':'CPIAUCNS'}
 
 def encode(x):
     return json.dumps(x, separators=(',', ':'), sort_keys=True, allow_nan=False).encode()
@@ -59,7 +59,7 @@ def status(cur, prev):
 
 def period(r):
     a = r['asof']
-    if r['id'] in {'housing','debt','credit'}:
+    if r['id'] in {'housing','debt','credit','m2v'}:
         return a[:4] + '-Q' + str((int(a[5:7])-1)//3+1)
     return a
 
