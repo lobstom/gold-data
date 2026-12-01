@@ -19,6 +19,11 @@ def extend(doc, get):
     # total credit market debt (Fed Z.1, $ million) over GDP (BEA, $ billion), quarterly
     gdp = dict(fred("GDP"))
     rate("credit", "US total credit market debt / GDP", "%", "quarterly", [(d, v / 1000 / gdp[d] * 100) for d, v in fred("TCMDO") if d in gdp], sfx="%", dec=0)
+    # velocity of M2 = quarterly nominal GDP / quarterly average M2 (FRED M2V, St. Louis Fed, from 1959), quarterly; shown in its own units, not priced in gold
+    m2v = [(d, v) for d, v in fred("M2V") if d[:7] < cur]
+    rate("m2v", "Velocity of M2 (nominal GDP / M2)", "ratio", "quarterly, seasonally adjusted", m2v, sfx="", dec=3)
+    if more and more[-1]["id"] == "m2v": more[-1]["note"] = "Velocity of M2 is quarterly nominal GDP divided by the quarterly average of M2 (FRED series M2V, St. Louis Fed, from 1959). Each quarter appears about 8 weeks after it ends. Shown in its own units, not priced in gold."
+    if more and more[-1]["id"] == "m2v" and len(m2v) > 4: more[-1]["prev"] = m2v[-5][1]  # one year earlier = four quarters back
     # CPI (all items, NSA, from 1913); also drives the real-dollar mode
     rate("cpi", "US CPI (all items, 1982-84=100)", "index", "monthly", fred("CPIAUCNS"), sfx="", dec=1)
     # ratios computed from rows already built
