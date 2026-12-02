@@ -26,6 +26,8 @@ class TreasuryTests(unittest.TestCase):
         with self.assertRaises(ValueError):completed_week('ZN',dt.date(2026,11,13),obs,4000,dt.date(2026,11,14))
     def setUp(self):
         self.doc=json.loads((treasury.ROOT/'data.json').read_text())
+        for r in self.doc.get('more_v3',[]):
+            if r['id'] in ('zn','zb'):r['points']=[x for x in r['points'] if x[0]<='2026-11-13'] # keep only points the frozen golden input can reproduce; published rows grow each week
         self.src=json.loads((treasury.ROOT/'inputs/treasury/2026-11-13.json').read_text())
         self.now=dt.datetime(2026,11,17,21,tzinfo=dt.timezone.utc)
     def run_input(self,src,doc=None):
