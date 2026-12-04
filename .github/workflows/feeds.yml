@@ -1,4 +1,4 @@
-name: "*/5 * * * *"
+name: update-feeds
 on:
   schedule:
     - cron: "*/5 * * * *"
