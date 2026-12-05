@@ -77,13 +77,13 @@ def metadata(doc, prev, now, log):
             source = 'EIA Electric Power Monthly'; url = 'https://www.eia.gov/electricity/monthly/'
         elif rid == 'uranium':
             source = 'Cameco month-end history; UxC latest available weekly CSV input'; url = 'https://www.uxc.com/p/price'
-        elif rid in ('lumber','copper'):
+        elif rid in ('lumber','copper','bitcoin'):
             source = r['source']; url = r['source_url']
         elif rid in {'gsr','goldoil'}:
             source = 'Derived from World Bank monthly gold and silver / WTI'
         source_status = 'retrieval_not_evidenced'
         note = 'Metadata generation does not prove upstream retrieval. No new observation can be normal between source releases.'
-        if rid in ('lumber','copper'):
+        if rid in ('lumber','copper','bitcoin'):
             source_status = 'retrieved'
             note = r['source_note']
         if rid == 'uranium':
@@ -189,6 +189,7 @@ def weekly_prices(now):
         ('gas','USD/MMBtu','EIA Henry Hub natural gas spot weekly average','https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDw.xls','weekly average, week ending Friday',lambda: wo.eia_weekly('RNGWHHD'),False),
         ('sp500','index points','S&P 500 daily closes (CNBC), completed-week average','https://www.cnbc.com/sp500/','completed-week average of daily closes, min 3 business days',lambda: [(f,a) for f,a,_ in wo._weeks(wo.index_daily('.SPX','%5EGSPC'))],False),
         ('dow','index points','Dow Jones daily closes (CNBC), completed-week average','https://www.cnbc.com/dow-jones-industrial-average/','completed-week average of daily closes, min 3 business days',lambda: [(f,a) for f,a,_ in wo._weeks(wo.index_daily('.DJI','%5EDJI'))],False),
+        ('bitcoin','USD/BTC','Coinbase BTC-USD daily via FRED CBBTCUSD, completed-week average','https://fred.stlouisfed.org/series/CBBTCUSD','completed-week average of daily closes, min 3 business days',lambda: wo.fred_daily_weekly('CBBTCUSD'),False),
         ('debt','USD trillion','US Treasury Debt to the Penny, end-of-week total public debt outstanding','https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/','end-of-week observation of a daily stock',wo.debt_weekly,False),
         ('fedassets','USD trillion','Fed total assets (H.4.1 Table 5, Wednesday level), source weekly stock','https://www.federalreserve.gov/releases/h41/','source-published weekly stock, Wednesday level',wo.fedassets_weekly,False),
         ('fedtreas','USD trillion','Treasuries held outright by the Fed (H.4.1 Table 1, Wednesday level), source weekly stock','https://www.federalreserve.gov/releases/h41/','source-published weekly stock, Wednesday level',wo.fedtreas_weekly,False),
