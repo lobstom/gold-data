@@ -215,5 +215,6 @@ import sys; sys.path.insert(0, here)
 import extras; extras.extend(doc, get)  # CPI, yield curve, credit/GDP, ratios, recessions
 import copper; copper.apply(doc)
 import lumber; lumber.apply(doc)  # fail closed before writing on source error
+import bitcoin; bitcoin.apply(doc)  # FRED CBBTCUSD monthly averages, after dow
 json.dump(doc, open("data.json", "w"), separators=(",", ":"))
 print("ok", [(i["id"], i["asof"]) for i in items])
