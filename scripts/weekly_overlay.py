@@ -102,7 +102,7 @@ def eia_weekly(code):
 def fred_daily_weekly(sid):
     """FRED daily series -> completed-week averages [(friday_iso, avg)]. Recent window only."""
     cosd = (dt.date.today() - dt.timedelta(days=75)).isoformat()
-    volatile = sid in ("SP500", "DJIA")  # equity indexes are never flat for 75 days
+    volatile = sid in ("SP500", "DJIA", "CBBTCUSD")  # volatile series (equity indexes, bitcoin) are never flat for 75 days
     return [(f, a) for f, a, _ in _weeks(_fred(sid, cosd, min_rows=40, never_flat=volatile))]
 
 
@@ -352,6 +352,7 @@ PRICE_ROWS = {
     "gas": ("EIA Henry Hub natural gas spot weekly average", lambda: eia_weekly("RNGWHHD")),
     "sp500": ("S&P 500 daily closes (CNBC), completed-week average", lambda: [(f, a) for f, a, _ in _weeks(index_daily(".SPX", "%5EGSPC"))]),
     "dow": ("Dow Jones daily closes (CNBC), completed-week average", lambda: [(f, a) for f, a, _ in _weeks(index_daily(".DJI", "%5EDJI"))]),
+    "bitcoin": ("Coinbase BTC-USD daily via FRED CBBTCUSD, completed-week average", lambda: fred_daily_weekly("CBBTCUSD")),
     "debt": ("US Treasury Debt to the Penny, end-of-week total public debt outstanding", debt_weekly),
     "fedassets": ("Fed total assets (H.4.1 Table 5, Wednesday level), source weekly stock", fedassets_weekly),
     "fedtreas": ("Treasuries held outright by the Fed (H.4.1 Table 1, Wednesday level), source weekly stock", fedtreas_weekly),
