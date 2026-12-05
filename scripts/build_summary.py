@@ -122,7 +122,7 @@ def main():
         ("Money", take(["gold", "silver", "usd", "dxy", "m2v"])),
         ("Commodities and energy", take(["copper", "uranium", "wti", "brent", "gas", "ttf", "coal", "lumber", "elec"])),
         ("Housing", take(["housing", "cshomegold"])),
-        ("Markets", take(["sp500", "dow", "zn", "zb", "ahe", "m2"])),
+        ("Markets", take(["sp500", "dow", "bitcoin", "zn", "zb", "ahe", "m2"])),
         ("Debt and the Fed's balance sheet", take(["debt", "publicdebt", "govdebt", "fedassets", "fedtreas", "credit"])),
         ("Interest rates (percent, not priced in gold)", take(["mortgage", "fedfunds", "ust10", "real10", "curve"])),
         ("Ratios and price indexes", take(["gsr", "goldoil", "cpi"])),
