@@ -94,7 +94,7 @@ def row(it, override=None):
         "gold_usd_used": o.get("goldusd") or None,
     }
     # A completed-week label is not a Friday closing quote.
-    if o["id"] in {"gold", "sp500", "dow", "ust10", "real10", "curve", "fedfunds", "usd"}:
+    if o["id"] in {"gold", "sp500", "dow", "ust10", "real10", "curve", "fedfunds", "usd", "bitcoin"}:
         try:
             end = datetime.date.fromisoformat(o.get("asof", ""))
         except ValueError:
