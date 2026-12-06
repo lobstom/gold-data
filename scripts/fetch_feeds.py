@@ -204,10 +204,41 @@ def clean(s, n=220):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or "")); s = re.sub(r"\s+", " ", s).strip()
     return s if len(s) <= n else s[:n].rsplit(" ",1)[0] + "…"
 def iso(d): return d.astimezone(D.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+LENIENT_PARSE = {"https://www.dietdoctor.com/feed"}   # Diet Doctor origin feed served malformed markup inside item bodies to the VPS (Dec 6)
+PARSE_MODES = {}
+def lenient_rss(x):
+    """Rebuild a well-formed RSS from per-item title/link/pubDate/description/content:encoded only. Returns (xml, kept, total). Raises if any item would be dropped."""
+    from xml.sax.saxutils import escape
+    def tag(b, name):
+        m = re.search(r"<" + name + r"(?:\s[^>]*)?>(.*?)</" + name + ">", b, re.S)
+        if not m: return ""
+        v = m.group(1).strip()
+        c = re.match(r"<!\[CDATA\[(.*?)\]\]>$", v, re.S)
+        return c.group(1) if c else html.unescape(v)   # CDATA is literal; plain text is entity-decoded once, as strict parsing does
+    out = ['<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>']
+    kept = total = 0
+    for m in re.finditer(r"<item>(.*?)</item>", x, re.S):
+        total += 1
+        b = m.group(1)
+        h = re.sub(r"<(description|content:encoded)(?:\s[^>]*)?>.*?</\1>", "", b, flags=re.S)   # search title/link/pubDate outside the body blocks
+        t, l, d = tag(h, "title"), tag(h, "link"), tag(h, "pubDate")
+        if not (t and l and d): continue
+        kept += 1
+        out.append("<item><title>%s</title><link>%s</link><pubDate>%s</pubDate><description>%s</description><content:encoded>%s</content:encoded></item>" % (escape(t), escape(l), escape(d), escape(tag(b, "description")), escape(tag(b, "content:encoded"))))
+    out.append("</channel></rss>")
+    if kept == 0 or kept < total: raise RuntimeError("lenient parse kept %d of %d items" % (kept, total))
+    return "".join(out), kept, total
 def rss(u, s_social=False, prefer_desc=False):
     x = get(u)
     x = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)([A-Za-z][A-Za-z0-9]*);", lambda m: html.unescape(m.group(0)) if html.unescape(m.group(0))!=m.group(0) else "", x)
-    r = ET.fromstring(x); out=[]
+    try:
+        r = ET.fromstring(x)
+    except ET.ParseError as _pe:
+        if u not in LENIENT_PARSE: raise
+        _lx, _kept, _total = lenient_rss(x)
+        r = ET.fromstring(_lx); PARSE_MODES[u] = "lenient kept %d of %d (strict: %s)" % (_kept, _total, str(_pe)[:50])
+        print("PARSE_MODE lenient", u, str(_pe), file=sys.stderr)
+    out=[]
     atom = r.tag.endswith("feed")
     ns = "{http://www.w3.org/2005/Atom}"
     entries = r.findall(ns + "entry") if atom else r.iter("item")
@@ -512,6 +543,7 @@ for s in SOURCES:
         for g in got: g.update(source=s["id"])
         items += got
         res.append({**{k:s[k] for k in("id","name","topic")},"desc":s.get("desc", DESCS.get(s["id"],"")),"ok":True,"count":len(got),"latest":got[0]["date"] if got else None})
+        if PARSE_MODES.get(s["arg"]): res[-1]["parse_mode"] = PARSE_MODES[s["arg"]]
         if s["id"] == "capitalwars":
             res[-1]["cache_updated_at"] = iso(now)
     except Exception as ex:
