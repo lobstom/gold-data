@@ -7,16 +7,16 @@ This file is a compact, dated summary of that model. It is generated from the fr
 - Full dataset (JSON): https://data.notimeforbull.com/data.json
 - Machine-readable version of this summary: https://data.notimeforbull.com/summary.json
 - Frozen Monday snapshot manifest: https://data.notimeforbull.com/snapshots/latest.json
-- Dataset last built: 2026-12-01. Summary generated: 2026-12-07.
+- Dataset last built: 2026-12-07. Summary generated: 2026-12-07.
 
 ## Money
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Gold | $3,755 per oz | 1.000 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| Silver | $57.00 per oz | 0.01389 oz | 2026-10 | monthly avg |
-| US dollar | $1.00 | 0.0002663 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| US Dollar Index | 102.1 pts | not priced in gold | 2026-10 | monthly avg |
+| Gold | $3,686 per oz | 1.000 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| Silver | $47.40 per oz | 0.01241 oz | 2026-11 | monthly avg |
+| US dollar | $1.00 | 0.0002713 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| US Dollar Index | 102.8 pts | not priced in gold | 2026-11 | monthly avg |
 | Velocity of M2 (nominal GDP / M2) | 1.419 | not priced in gold | 2026-07 | quarterly, seasonally adjusted |
 
 US dollar priced in gold: 1 USD = 1 / gold price in USD. Derived from this page's gold row (same sources and dates: World Bank monthly averages, MeasuringWorth annual history before 1960); not a separate data series.
@@ -29,22 +29,22 @@ Velocity of M2 (nominal GDP / M2): Velocity of M2 is quarterly nominal GDP divid
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Copper (LME grade A) | $14,508 per tonne | 3.534 oz | 2026-10 | monthly avg |
-| Uranium U3O8 (spot) | $90.30 per lb | 0.022 oz | 2026-11-16 | month-end history; latest dated UxC input |
-| Crude oil (WTI) | $90.78 per bbl | 0.02276 oz | 2026-11-13 | monthly avg; weekly since 2026-11-06 |
-| Crude oil (Brent) | $92.78 per bbl | 0.02326 oz | 2026-11-13 | monthly avg; weekly since 2026-11-06 |
-| Natural gas (US) | $3.03 per MMBtu | 0.0007597 oz | 2026-11-13 | monthly avg; weekly since 2026-11-06 |
-| Natural gas (Europe, TTF) | $28.50 per MMBtu | 0.006943 oz | 2026-10 | monthly avg |
-| Coal (Australian, Newcastle) | $152.30 per tonne | 0.0371 oz | 2026-10 | monthly avg |
-| Lumber (LBR rolling futures; since Sep 2022) | $525.05 per 1,000 board ft | 0.1279 oz | 2026-10 | monthly avg |
-| US electricity (all sectors) | $148.70 per MWh | 0.03371 oz | 2026-08 | monthly avg |
+| Copper (LME grade A) | $13,109 per tonne | 3.431 oz | 2026-11 | monthly avg |
+| Uranium U3O8 (spot) | $89.78 per lb | 0.0235 oz | 2026-11-30 | month-end spot average (UxC/TradeTech via Cameco) |
+| Crude oil (WTI) | $86.90 per bbl | 0.02274 oz | 2026-11 | monthly avg |
+| Crude oil (Brent) | $95.30 per bbl | 0.02494 oz | 2026-11 | monthly avg |
+| Natural gas (US) | $2.94 per MMBtu | 0.0007694 oz | 2026-11 | monthly avg |
+| Natural gas (Europe, TTF) | $28.37 per MMBtu | 0.007425 oz | 2026-11 | monthly avg |
+| Coal (Australian, Newcastle) | $146.40 per tonne | 0.03831 oz | 2026-11 | monthly avg |
+| Lumber (LBR rolling futures; since Sep 2022) | $523.67 per 1,000 board ft | 0.1371 oz | 2026-11 | monthly avg |
+| US electricity (all sectors) | $146.20 per MWh | 0.03385 oz | 2026-09 | monthly avg |
 
 ## Housing
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
 | US median new-home price | $393,300 per home | 92.2 oz | 2026-07 | quarterly |
-| US home price index vs gold, Jan 2000 = 100 | 21.7 pts | not priced in gold | 2026-08 | monthly (3-month average, published about two months late) |
+| US home price index vs gold, Jan 2000 = 100 | 22.1 pts | not priced in gold | 2026-09 | monthly (3-month average, published about two months late) |
 
 US median new-home price: Census median sales price of new houses sold (FRED MSPUS, nominal dollars, quarterly) from 1963. Before 1963 the row is a Shiller-based nominal US home price index (1890-1962, closely tracking but not an exact copy of the Robert Shiller series) rescaled to the 1963 Census level, so those values are approximate and are not observed median prices. From 1963 the series covers new homes only; the earlier part is a rescaled all-home index. For existing-home price changes see the US home price index vs gold row.
 
@@ -54,13 +54,13 @@ US home price index vs gold: the S&P CoreLogic Case-Shiller US National Home Pri
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| S&P 500 (price index) | 7,233.4 pts | 1.926 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| Dow Jones Industrial Average | 49,962.0 pts | 13.3 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| Bitcoin (Coinbase BTC-USD) | $62,632 per BTC | 16.7 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| 10Y Treasury futures (ZN reference quote) | 105.909375 per $100 face; $105,909.38 reference per $100k face | 28.2 oz | 2026-11-20 | completed-week average of final settlements; history from 2026-11-13 |
-| Treasury bond futures (ZB reference quote) | 106.262500 per $100 face; $106,262.50 reference per $100k face | 28.3 oz | 2026-11-20 | completed-week average of final settlements; history from 2026-11-13 |
-| Avg hourly earnings (production workers) | $32.75 per hour | 0.007978 oz | 2026-10 | monthly |
-| US M2 money supply | $23.41 trillion | 5.42 billion oz | 2026-09 | monthly, seasonally adjusted |
+| S&P 500 (price index) | 7,370.6 pts | 1.999 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| Dow Jones Industrial Average | 50,987.0 pts | 13.8 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| Bitcoin (Coinbase BTC-USD) | $67,306 per BTC | 17.6 oz | 2026-11 | monthly avg |
+| 10Y Treasury futures (ZN reference quote) | 105.815625 per $100 face; $105,815.62 reference per $100k face | 28.7 oz | 2026-12-04 | completed-week average of final settlements; history from 2026-11-13 |
+| Treasury bond futures (ZB reference quote) | 106.012500 per $100 face; $106,012.50 reference per $100k face | 28.8 oz | 2026-12-04 | completed-week average of final settlements; history from 2026-11-13 |
+| Avg hourly earnings (production workers) | $32.86 per hour | 0.0086 oz | 2026-11 | monthly |
+| US M2 money supply | $23.53 trillion | 5.73 billion oz | 2026-10 | monthly, seasonally adjusted |
 
 10Y Treasury futures (ZN reference quote): CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 
@@ -70,11 +70,11 @@ Treasury bond futures (ZB reference quote): CME final daily settlements, decimal
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Who owns the federal debt (and the Fed's balance sheet) | $40.71 trillion | 10.84 billion oz | 2026-11-20 | quarter-end stock (annual before 1966); weekly since 2026-09-25 |
+| Who owns the federal debt (and the Fed's balance sheet) | $40.81 trillion | 11.07 billion oz | 2026-12-04 | quarter-end stock (annual before 1966); weekly since 2026-10-30 |
 | Federal debt held by the public | $31.71 trillion | 7.50 billion oz | 2026-06-30 | quarter-end stock |
 | Federal debt held by government accounts | $7.76 trillion | 1.83 billion oz | 2026-06-30 | quarter-end stock |
-| Fed total assets | $6.74 trillion | 1.80 billion oz | 2026-11-18 | month-end: last weekly stock; weekly since 2026-11-04 |
-| Treasuries held by the Fed | $4.59 trillion | 1.22 billion oz | 2026-11-18 | month-end: last weekly stock; weekly since 2026-11-04 |
+| Fed total assets | $6.74 trillion | 1.83 billion oz | 2026-12-02 | month-end: last weekly stock; weekly since 2026-12-02 |
+| Treasuries held by the Fed | $4.60 trillion | 1.25 billion oz | 2026-12-02 | month-end: last weekly stock; weekly since 2026-12-02 |
 | US total credit market debt / GDP | 365% | not priced in gold | 2026-04 | quarterly |
 
 Who owns the federal debt (and the Fed's balance sheet): Ownership split: approximate quarter end. Fed stocks use the last Wednesday in the quarter-end month. Foreign holders are US Treasury TIC estimates of foreign holdings of Treasury securities at quarter-end months (official vs private/other). Other domestic holders are a residual: total debt minus government accounts minus Fed Treasuries minus TIC foreign holdings. TIC and Treasury/Fed debt definitions differ, so the residual is approximate. Non-Treasury Fed assets are NOT federal debt. Dollar-equivalent gold, not gold owned.
@@ -91,18 +91,18 @@ Treasuries held by the Fed: Dollar-equivalent in gold, not gold owned. Stock div
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| 30Y mortgage (PMMS); all-term MIRS proxy before 1971 | 7.28% | not priced in gold | 2026-11-19 | weekly PMMS; annual all-term proxy 1963-1970 |
-| Fed funds (effective); discount rate before 1954 | 3.88% | not priced in gold | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| US 10Y Treasury yield | 5.05% | not priced in gold | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| US 10Y real yield (TIPS) | 2.868% | not priced in gold | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
-| Yield curve: 10Y minus 2Y Treasury (pp) | 0.29 pp | not priced in gold | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
+| 30Y mortgage (PMMS); all-term MIRS proxy before 1971 | 7.21% | not priced in gold | 2026-12-03 | weekly PMMS; annual all-term proxy 1963-1970 |
+| Fed funds (effective); discount rate before 1954 | 3.89% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| US 10Y Treasury yield | 5.035% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| US 10Y real yield (TIPS) | 2.88% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| Yield curve: 10Y minus 2Y Treasury (pp) | 0.21 pp | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
 
 ## Ratios and price indexes
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Gold / silver ratio (oz Ag per oz Au) | 72.0 | not priced in gold | 2026-10 | monthly avg |
-| Gold / oil ratio (WTI bbl per oz Au) | 43.9 | not priced in gold | 2026-11-13 | monthly avg; weekly since 2026-11-06 |
+| Gold / silver ratio (oz Ag per oz Au) | 80.6 | not priced in gold | 2026-11 | monthly avg |
+| Gold / oil ratio (WTI bbl per oz Au) | 44.0 | not priced in gold | 2026-11 | monthly avg |
 | US CPI (all items, 1982-84=100) | 337.5 | not priced in gold | 2026-10 | monthly |
 
 ## Sources and conventions
@@ -119,7 +119,7 @@ Treasuries held by the Fed: Dollar-equivalent in gold, not gold owned. Stock div
 - Latest uranium may use an earlier month's average metal price. This is not a same-day spot ratio.
 - Points after each row's monthly/quarterly history are genuine completed-week observations (Friday-labeled; at least 3 business days for averages). Priced in gold using the same week's World Gold Council weekly average. Stocks (debt, Fed balance sheet) are end-of-week or source-published weekly observations, not averages. Nothing is forward-filled from monthly data; rows without a weekly source keep their existing cadence.
 - No free weekly silver source exists, so weekly points carry no oz Ag value: silver denomination of weekly points ends at the last monthly point, and row-level oz Ag keeps the last monthly conversion. Gold and USD denominations are genuine weekly.
-- Weekly row sources: EIA Europe Brent spot weekly average; 10Y minus 2Y Treasury (Treasury daily par yield curve), completed-week average; US Treasury Debt to the Penny, end-of-week total public debt outstanding; Dow Jones daily closes (CNBC), completed-week average; Fed total assets (H.4.1 Table 5, Wednesday level), source weekly stock; Fed funds effective rate (NY Fed EFFR), completed-week average; Treasuries held outright by the Fed (H.4.1 Table 1, Wednesday level), source weekly stock; EIA Henry Hub natural gas spot weekly average; Freddie Mac PMMS 30Y fixed, source-published weekly average; US 10Y TIPS real yield (Treasury daily real par yield curve), completed-week average; S&P 500 daily closes (CNBC), completed-week average; US 10Y Treasury yield (Treasury daily par yield curve), completed-week average; EIA WTI Cushing spot weekly average
+- Weekly row sources: Coinbase BTC-USD daily via FRED CBBTCUSD, completed-week average; EIA Europe Brent spot weekly average; 10Y minus 2Y Treasury (Treasury daily par yield curve), completed-week average; US Treasury Debt to the Penny, end-of-week total public debt outstanding; Dow Jones daily closes (CNBC), completed-week average; Fed total assets (H.4.1 Table 5, Wednesday level), source weekly stock; Fed funds effective rate (NY Fed EFFR), completed-week average; Treasuries held outright by the Fed (H.4.1 Table 1, Wednesday level), source weekly stock; EIA Henry Hub natural gas spot weekly average; Freddie Mac PMMS 30Y fixed, source-published weekly average; US 10Y TIPS real yield (Treasury daily real par yield curve), completed-week average; S&P 500 daily closes (CNBC), completed-week average; US 10Y Treasury yield (Treasury daily par yield curve), completed-week average; EIA WTI Cushing spot weekly average
 
 Values priced in gold use the gold price of the same period as each row (weekly rows use weekly averages; monthly rows use monthly averages). Rows carry their own as-of dates and update at their native frequency. Republication rights for underlying sources remain with those sources.
 
@@ -136,13 +136,13 @@ Gold priced in gold is the constant, not a valuation comparison.
 
 ### Silver
 
-As of 2026-10, Silver: 0.013886 troy oz of gold per oz, 58.6% below its 1791-07-01 to 2026-10-01 time-weighted median of 0.03358 troy oz of gold per oz (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual or derived history.
+As of 2026-11, Silver: 0.012405 troy oz of gold per oz, 63.1% below its 1791-07-01 to 2026-11-01 time-weighted median of 0.03358 troy oz of gold per oz (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual or derived history.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### US dollar
 
-As of 2026-11-20, US dollar: 0.00026631 troy oz of gold per $1, 99.4% below its 1791-07-01 to 2026-11-20 time-weighted median of 0.048379 troy oz of gold per $1 (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual history derived from the gold series.
+As of 2026-12-04, US dollar: 0.00027127 troy oz of gold per $1, 99.4% below its 1791-07-01 to 2026-12-04 time-weighted median of 0.048379 troy oz of gold per $1 (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual history derived from the gold series.
 
 US dollar priced in gold: 1 USD = 1 / gold price in USD. Derived from this page's gold row (same sources and dates: World Bank monthly averages, MeasuringWorth annual history before 1960); not a separate data series.
 
@@ -166,55 +166,55 @@ Velocity of M2 is quarterly nominal GDP divided by the quarterly average of M2 (
 
 ### Copper (LME grade A)
 
-As of 2026-10, Copper (LME grade A): 3.5342 troy oz of gold per tonne, 42.8% below its 1960-01-01 to 2026-10-01 time-weighted median of 6.1825 troy oz of gold per tonne (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-11, Copper (LME grade A): 3.4308 troy oz of gold per tonne, 44.5% below its 1960-01-01 to 2026-11-01 time-weighted median of 6.1788 troy oz of gold per tonne (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Uranium U3O8 (spot)
 
-As of 2026-11-16, Uranium U3O8 (spot): 0.021998 troy oz of gold per lb, 27.1% below its 1988-01-01 to 2026-11-16 time-weighted median of 0.030174 troy oz of gold per lb (No Time For Bull model; month-end history; latest dated UxC input). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-11-30, Uranium U3O8 (spot): 0.023496 troy oz of gold per lb, 21.6% below its 1988-01-01 to 2026-11-30 time-weighted median of 0.029966 troy oz of gold per lb (No Time For Bull model; month-end spot average (UxC/TradeTech via Cameco)). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Crude oil (WTI)
 
-As of 2026-11-13, Crude oil (WTI): 0.02276 troy oz of gold per bbl, 55.7% below its 1861-07-01 to 2026-11-13 time-weighted median of 0.051429 troy oz of gold per bbl (No Time For Bull model; monthly avg; weekly since 2026-11-06). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1982, annual oil history.
+As of 2026-11, Crude oil (WTI): 0.022743 troy oz of gold per bbl, 55.8% below its 1861-07-01 to 2026-11-01 time-weighted median of 0.051429 troy oz of gold per bbl (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1982, annual oil history.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Crude oil (Brent)
 
-As of 2026-11-13, Crude oil (Brent): 0.023261 troy oz of gold per bbl, 52.4% below its 1861-07-01 to 2026-11-13 time-weighted median of 0.048857 troy oz of gold per bbl (No Time For Bull model; monthly avg; weekly since 2026-11-06). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual oil proxy.
+As of 2026-11, Crude oil (Brent): 0.024941 troy oz of gold per bbl, 49.0% below its 1861-07-01 to 2026-11-01 time-weighted median of 0.048857 troy oz of gold per bbl (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual oil proxy.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Natural gas (US)
 
-As of 2026-11-13, Natural gas (US): 0.00075967 troy oz of gold per MMBtu, 79.6% below its 1922-07-01 to 2026-11-13 time-weighted median of 0.00373 troy oz of gold per MMBtu (No Time For Bull model; monthly avg; weekly since 2026-11-06). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual wellhead proxy.
+As of 2026-11, Natural gas (US): 0.00076943 troy oz of gold per MMBtu, 79.4% below its 1922-07-01 to 2026-11-01 time-weighted median of 0.00373 troy oz of gold per MMBtu (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual wellhead proxy.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Natural gas (Europe, TTF)
 
-As of 2026-10, Natural gas (Europe, TTF): 0.0069428 troy oz of gold per MMBtu, 26.5% below its 1960-01-01 to 2026-10-01 time-weighted median of 0.0094398 troy oz of gold per MMBtu (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before April 2015, European import-price proxy, not TTF.
+As of 2026-11, Natural gas (Europe, TTF): 0.0074248 troy oz of gold per MMBtu, 21.3% below its 1960-01-01 to 2026-11-01 time-weighted median of 0.0094398 troy oz of gold per MMBtu (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before April 2015, European import-price proxy, not TTF.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Coal (Australian, Newcastle)
 
-As of 2026-10, Coal (Australian, Newcastle): 0.037101 troy oz of gold per tonne, 60.0% below its 1970-01-01 to 2026-10-01 time-weighted median of 0.092857 troy oz of gold per tonne (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-11, Coal (Australian, Newcastle): 0.038315 troy oz of gold per tonne, 58.7% below its 1970-01-01 to 2026-11-01 time-weighted median of 0.092857 troy oz of gold per tonne (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Lumber (LBR rolling futures; since Sep 2022)
 
-As of 2026-10, Lumber (LBR rolling futures; since Sep 2022): 0.1279 troy oz of gold per 1,000 board ft, 39.1% below its 2022-09-01 to 2026-10-01 time-weighted median of 0.20987 troy oz of gold per 1,000 board ft (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-11, Lumber (LBR rolling futures; since Sep 2022): 0.13705 troy oz of gold per 1,000 board ft, 34.4% below its 2022-09-01 to 2026-11-01 time-weighted median of 0.20901 troy oz of gold per 1,000 board ft (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### US electricity (all sectors)
 
-As of 2026-08, US electricity (all sectors): 0.033711 troy oz of gold per MWh, 80.7% below its 1960-07-01 to 2026-08-01 time-weighted median of 0.17512 troy oz of gold per MWh (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 2001, annual history.
+As of 2026-09, US electricity (all sectors): 0.03385 troy oz of gold per MWh, 80.7% below its 1960-07-01 to 2026-09-01 time-weighted median of 0.17512 troy oz of gold per MWh (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 2001, annual history.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -236,19 +236,19 @@ US home price index vs gold: the S&P CoreLogic Case-Shiller US National Home Pri
 
 ### S&P 500 (price index)
 
-As of 2026-11-20, S&P 500 price-index level: 1.9263 troy oz of gold per index pt, 290.0% above its 1871-01-01 to 2026-11-20 time-weighted median of 0.49395 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-12-04, S&P 500 price-index level: 1.9994 troy oz of gold per index pt, 304.0% above its 1871-01-01 to 2026-12-04 time-weighted median of 0.49492 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Dow Jones Industrial Average
 
-As of 2026-11-20, Dow Jones price-index level: 13.305 troy oz of gold per index pt, 131.4% above its 1885-02-01 to 2026-11-20 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-12-04, Dow Jones price-index level: 13.831 troy oz of gold per index pt, 140.6% above its 1885-02-01 to 2026-12-04 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Bitcoin (Coinbase BTC-USD)
 
-As of 2026-11-20, Bitcoin (Coinbase BTC-USD): 16.68 troy oz of gold per BTC, 56.4% above its 2015-02-01 to 2026-11-20 time-weighted median of 10.666 troy oz of gold per BTC (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-11, Bitcoin (Coinbase BTC-USD): 17.615 troy oz of gold per BTC, 72.8% above its 2015-02-01 to 2026-11-01 time-weighted median of 10.195 troy oz of gold per BTC (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -270,19 +270,19 @@ CME final daily settlements, decimal quote per $100 face. Gold equivalent per $1
 
 ### Avg hourly earnings (production workers)
 
-As of 2026-10, Avg hourly earnings (production workers): 0.0079781 troy oz of gold per hour, 73.0% below its 1939-01-01 to 2026-10-01 time-weighted median of 0.029565 troy oz of gold per hour (No Time For Bull model; monthly). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1964, rescaled manufacturing earnings; full-history comparison is approximate.
+As of 2026-11, Avg hourly earnings (production workers): 0.0085998 troy oz of gold per hour, 70.9% below its 1939-01-01 to 2026-11-01 time-weighted median of 0.029565 troy oz of gold per hour (No Time For Bull model; monthly). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1964, rescaled manufacturing earnings; full-history comparison is approximate.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### US M2 money supply
 
-As of 2026-09, US M2 money supply: 5.4211 billion troy oz of gold, 43.5% below its 1959-01-01 to 2026-09-01 time-weighted median of 9.6025 billion troy oz of gold (No Time For Bull model; monthly, seasonally adjusted). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-10, US M2 money supply: 5.7327 billion troy oz of gold, 40.2% below its 1959-01-01 to 2026-10-01 time-weighted median of 9.5857 billion troy oz of gold (No Time For Bull model; monthly, seasonally adjusted). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Who owns the federal debt (and the Fed's balance sheet)
 
-As of 2026-11-20, Total federal debt: 10.842 billion troy oz of gold, 24.2% above its 1939-06-30 to 2026-11-20 time-weighted median of 8.73241 billion troy oz of gold (No Time For Bull model; quarter-end stock (annual before 1966); weekly since 2026-09-25). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1966, annual fiscal-year history. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-04, Total federal debt: 11.07 billion troy oz of gold, 25.8% above its 1939-06-30 to 2026-12-04 time-weighted median of 8.7972 billion troy oz of gold (No Time For Bull model; quarter-end stock (annual before 1966); weekly since 2026-10-30). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1966, annual fiscal-year history. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Ownership split: approximate quarter end. Fed stocks use the last Wednesday in the quarter-end month. Foreign holders are US Treasury TIC estimates of foreign holdings of Treasury securities at quarter-end months (official vs private/other). Other domestic holders are a residual: total debt minus government accounts minus Fed Treasuries minus TIC foreign holdings. TIC and Treasury/Fed debt definitions differ, so the residual is approximate. Non-Treasury Fed assets are NOT federal debt. Dollar-equivalent gold, not gold owned.
 
@@ -306,7 +306,7 @@ Dollar-equivalent in gold, not gold owned. Stock divided by same-month average m
 
 ### Fed total assets
 
-As of 2026-11-18, Fed total assets: 1.7953 billion troy oz of gold, 23.2% below its 2002-12-25 to 2026-11-18 time-weighted median of 2.33717 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-11-04). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-02, Fed total assets: 1.8278 billion troy oz of gold, 21.8% below its 2002-12-25 to 2026-12-02 time-weighted median of 2.33717 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Dollar-equivalent in gold, not gold owned. Stock divided by same-month average metal price. Overlaps other balance rows; do not sum.
 
@@ -314,7 +314,7 @@ Dollar-equivalent in gold, not gold owned. Stock divided by same-month average m
 
 ### Treasuries held by the Fed
 
-As of 2026-11-18, Treasuries held by the Fed: 1.2216 billion troy oz of gold, 27.1% below its 2002-12-25 to 2026-11-18 time-weighted median of 1.67461 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-11-04). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-02, Treasuries held by the Fed: 1.247 billion troy oz of gold, 25.5% below its 2002-12-25 to 2026-12-02 time-weighted median of 1.67461 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Dollar-equivalent in gold, not gold owned. Stock divided by same-month average metal price. Overlaps other balance rows; do not sum.
 
