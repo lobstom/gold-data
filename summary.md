@@ -7,7 +7,7 @@ This file is a compact, dated summary of that model. It is generated from the fr
 - Full dataset (JSON): https://data.notimeforbull.com/data.json
 - Machine-readable version of this summary: https://data.notimeforbull.com/summary.json
 - Frozen Monday snapshot manifest: https://data.notimeforbull.com/snapshots/latest.json
-- Dataset last built: 2026-11-24. Summary generated: 2026-11-24.
+- Dataset last built: 2026-12-01. Summary generated: 2026-12-07.
 
 ## Money
 
@@ -17,10 +17,13 @@ This file is a compact, dated summary of that model. It is generated from the fr
 | Silver | $57.00 per oz | 0.01389 oz | 2026-10 | monthly avg |
 | US dollar | $1.00 | 0.0002663 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
 | US Dollar Index | 102.1 pts | not priced in gold | 2026-10 | monthly avg |
+| Velocity of M2 (nominal GDP / M2) | 1.419 | not priced in gold | 2026-07 | quarterly, seasonally adjusted |
 
 US dollar priced in gold: 1 USD = 1 / gold price in USD. Derived from this page's gold row (same sources and dates: World Bank monthly averages, MeasuringWorth annual history before 1960); not a separate data series.
 
 US Dollar Index (DXY) is rebuilt from FRED exchange rates with the ICE DXY formula (from 1980) and spliced to the Fed major currencies index before 1980. It is shown in index points in every unit mode and is not the ICE-published series.
+
+Velocity of M2 (nominal GDP / M2): Velocity of M2 is quarterly nominal GDP divided by the quarterly average of M2 (FRED series M2V, St. Louis Fed, from 1959). Each quarter appears about 8 weeks after it ends. Shown in its own units, not priced in gold.
 
 ## Commodities and energy
 
@@ -53,6 +56,7 @@ US home price index vs gold: the S&P CoreLogic Case-Shiller US National Home Pri
 | --- | --- | --- | --- | --- |
 | S&P 500 (price index) | 7,233.4 pts | 1.926 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
 | Dow Jones Industrial Average | 49,962.0 pts | 13.3 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
+| Bitcoin (Coinbase BTC-USD) | $62,632 per BTC | 16.7 oz | 2026-11-20 | completed-week average (2026-11-16 to 2026-11-20); not Friday close |
 | 10Y Treasury futures (ZN reference quote) | 105.909375 per $100 face; $105,909.38 reference per $100k face | 28.2 oz | 2026-11-20 | completed-week average of final settlements; history from 2026-11-13 |
 | Treasury bond futures (ZB reference quote) | 106.262500 per $100 face; $106,262.50 reference per $100k face | 28.3 oz | 2026-11-20 | completed-week average of final settlements; history from 2026-11-13 |
 | Avg hourly earnings (production workers) | $32.75 per hour | 0.007978 oz | 2026-10 | monthly |
@@ -152,6 +156,14 @@ US Dollar Index (DXY) is rebuilt from FRED exchange rates with the ICE DXY formu
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
+### Velocity of M2 (nominal GDP / M2)
+
+Native rate, ratio or index, not a price in gold ounces.
+
+Velocity of M2 is quarterly nominal GDP divided by the quarterly average of M2 (FRED series M2V, St. Louis Fed, from 1959). Each quarter appears about 8 weeks after it ends. Shown in its own units, not priced in gold.
+
+[Existing model, sources and notes](https://www.notimeforbull.com/prices/)
+
 ### Copper (LME grade A)
 
 As of 2026-10, Copper (LME grade A): 3.5342 troy oz of gold per tonne, 42.8% below its 1960-01-01 to 2026-10-01 time-weighted median of 6.1825 troy oz of gold per tonne (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes.
@@ -231,6 +243,12 @@ As of 2026-11-20, S&P 500 price-index level: 1.9263 troy oz of gold per index pt
 ### Dow Jones Industrial Average
 
 As of 2026-11-20, Dow Jones price-index level: 13.305 troy oz of gold per index pt, 131.4% above its 1885-02-01 to 2026-11-20 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+
+[Existing model, sources and notes](https://www.notimeforbull.com/prices/)
+
+### Bitcoin (Coinbase BTC-USD)
+
+As of 2026-11-20, Bitcoin (Coinbase BTC-USD): 16.68 troy oz of gold per BTC, 56.4% above its 2015-02-01 to 2026-11-20 time-weighted median of 10.666 troy oz of gold per BTC (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 

@@ -1,8 +1,8 @@
 {
   "name": "Prices in Gold Ounces - model summary",
   "site": "No Time For Bull (notimeforbull.com)",
-  "generated": "2026-11-24",
-  "data_updated": "2026-11-24",
+  "generated": "2026-12-07",
+  "data_updated": "2026-12-01",
   "not_real_time": true,
   "canonical": {
     "page": "https://www.notimeforbull.com/prices/",
@@ -85,6 +85,21 @@
           "latest_in_gold_oz": null,
           "gold_usd_used": 4105.0,
           "note": "US Dollar Index (DXY) is rebuilt from FRED exchange rates with the ICE DXY formula (from 1980) and spliced to the Fed major currencies index before 1980. It is shown in index points in every unit mode and is not the ICE-published series.",
+          "historical_comparison_gold": {
+            "available": false,
+            "reason": "Native rate, ratio or index, not a price in gold ounces."
+          }
+        },
+        {
+          "id": "m2v",
+          "label": "Velocity of M2 (nominal GDP / M2)",
+          "unit": "ratio",
+          "frequency": "quarterly, seasonally adjusted",
+          "as_of": "2026-07",
+          "latest_native": "1.419",
+          "latest_in_gold_oz": null,
+          "gold_usd_used": null,
+          "note": "Velocity of M2 is quarterly nominal GDP divided by the quarterly average of M2 (FRED series M2V, St. Louis Fed, from 1959). Each quarter appears about 8 weeks after it ends. Shown in its own units, not priced in gold.",
           "historical_comparison_gold": {
             "available": false,
             "reason": "Native rate, ratio or index, not a price in gold ounces."
@@ -396,6 +411,29 @@
             "basis": "Full available history, with time weights matching the interactive model; not an annual average."
           },
           "citation_sentence_gold": "As of 2026-11-20, Dow Jones price-index level: 13.305 troy oz of gold per index pt, 131.4% above its 1885-02-01 to 2026-11-20 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes."
+        },
+        {
+          "id": "bitcoin",
+          "label": "Bitcoin (Coinbase BTC-USD)",
+          "unit": "BTC",
+          "frequency": "completed-week average (2026-11-16 to 2026-11-20); not Friday close",
+          "as_of": "2026-11-20",
+          "latest_native": "$62,632 per BTC",
+          "latest_in_gold_oz": "16.7 oz",
+          "gold_usd_used": 3755.0,
+          "historical_comparison_gold": {
+            "available": true,
+            "denomination": "troy oz of gold per BTC",
+            "history_start": "2015-02-01",
+            "history_end": "2026-11-20",
+            "observations": 144,
+            "latest": 16.68,
+            "median": 10.666,
+            "percentile": 66,
+            "delta_from_median_pct": 56.384774048378006,
+            "basis": "Full available history, with time weights matching the interactive model; not an annual average."
+          },
+          "citation_sentence_gold": "As of 2026-11-20, Bitcoin (Coinbase BTC-USD): 16.68 troy oz of gold per BTC, 56.4% above its 2015-02-01 to 2026-11-20 time-weighted median of 10.666 troy oz of gold per BTC (No Time For Bull model; completed-week average (2026-11-16 to 2026-11-20); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes."
         },
         {
           "id": "zn",
@@ -753,6 +791,6 @@
     "caveats": "Available histories differ in start date and frequency and may contain proxies or approximate reconstructions. Preserve every existing series note and source convention alongside these comparisons. Gold-equivalent balance rows are not gold owned. Underlying data remain dated and are not real-time.",
     "source": "https://data.notimeforbull.com/data.json",
     "method_source": "https://www.notimeforbull.com/prices/",
-    "dataset_sha256": "aab9ed04fead3badd500e8aa96e6a2094ae5924c271781ab875788c96acdf2ed"
+    "dataset_sha256": "86cf4406710378bef72cb2eda7973bbe119e95fad9f61a843494492519f2de66"
   }
 }
