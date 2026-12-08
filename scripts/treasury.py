@@ -21,13 +21,24 @@ NOTE = ('CME final daily settlements, decimal quote per $100 face. Gold equivale
         'value or total return. Invoice pricing also uses a conversion factor and accrued interest. '
         'At least three dated final daily settlements per completed week. No silver or real-dollar '
         'conversion. Free browser history currently starts November 9, 2026; earlier requests were '
-        'empty. The first weekly point is November 13, 2026. ' + RULE)
+        'empty. The first weekly point is November 13, 2026. Weeks with no gold price that week are left out (the week ending November 27, 2026 has none). ' + RULE)
 
 
-def apply(doc, log=print, now=None, inputs_dir=None):
+def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     directory = Path(inputs_dir) if inputs_dir else ROOT / 'inputs' / 'treasury'
     gold = {p[0]: p[2] for r in doc['items'] if r['id'] == 'gold' for p in r['points']}
+    # Publish consolidation can replace weekly gold points with monthly ones. A week keeps its gold price
+    # from, in order: a current same-week gold point, the gold_usd stored on the published week, the seed
+    # file. No other source: a week with none of these is left out, never estimated.
+    for r in doc.get('more_v3', []):
+        if r.get('treasury'):
+            for w in r.get('weeks', []):
+                gold.setdefault(w['date'], w['gold_usd'])
+    seed = Path(gold_seed) if gold_seed else ROOT / 'inputs' / 'treasury_gold_weeks.json'  # restores weeks lost on 2026-12-07
+    if seed.exists():
+        for day, value in json.loads(seed.read_text()).items():
+            gold.setdefault(day, value)
     daily = {}
     fetched = []
     for path in sorted(directory.glob('*.json')):
@@ -92,7 +103,7 @@ def apply(doc, log=print, now=None, inputs_dir=None):
             continue
         latest = weeks[-1]
         row = {'id': rid, 'label': label, 'unit': '$100k face (reference)', 'treasury': True,
-               'freq': 'completed-week average of final settlements; history from 2026-11-13',
+               'freq': 'completed-week average of final settlements; first week 2026-11-13; weeks with no gold price that week are left out',
                'asof': latest['date'], 'usd': latest['reference_usd_per_100k_face'],
                'ozau': latest['oz_per_100k_face'], 'ozag': None, 'goldusd': latest['gold_usd'],
                'quote_per_100_face': latest['quote_per_100_face'], 'contract': latest['contract'],
