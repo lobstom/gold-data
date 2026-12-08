@@ -1,6 +1,6 @@
 # Observation freshness report
 
-Generated 2026-12-07T05:08:24.534971-08:00.
+Generated 2026-12-08T05:52:42.281487-08:00.
 Model update label 2026-12-07. This is not the observation date of every row.
 This generator performs no live upstream retrieval. Dated manual publisher checks, where available, are listed separately below. Other release expectations remain unverified; age flags are review prompts, not missed-release claims.
 

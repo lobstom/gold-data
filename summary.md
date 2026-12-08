@@ -7,7 +7,7 @@ This file is a compact, dated summary of that model. It is generated from the fr
 - Full dataset (JSON): https://data.notimeforbull.com/data.json
 - Machine-readable version of this summary: https://data.notimeforbull.com/summary.json
 - Frozen Monday snapshot manifest: https://data.notimeforbull.com/snapshots/latest.json
-- Dataset last built: 2026-12-07. Summary generated: 2026-12-07.
+- Dataset last built: 2026-12-07. Summary generated: 2026-12-08.
 
 ## Money
 
