@@ -28,6 +28,8 @@ class TreasuryTests(unittest.TestCase):
         self.doc=json.loads((treasury.ROOT/'data.json').read_text())
         for r in self.doc.get('more_v3',[]):
             if r['id'] in ('zn','zb'):r['points']=[x for x in r['points'] if x[0]<='2026-11-13'] # keep only points the frozen golden input can reproduce; published rows grow each week
+        gold=next((r for r in self.doc['items'] if r['id']=='gold'),None);self.assertIsNotNone(gold,'gold row missing from data.json') # freeze the golden week's gold denominator: published gold rows are replaced by monthly values after each month closes
+        gold['points']=[p for p in gold['points'] if p[0]!='2026-11-13']+[['2026-11-13',1.0,3988.6,None]] # [date, ozau (1.0 for gold), usd/oz, ozag], same shape as the weekly gold points the publish wrote
         self.src=json.loads((treasury.ROOT/'inputs/treasury/2026-11-13.json').read_text())
         self.now=dt.datetime(2026,11,17,21,tzinfo=dt.timezone.utc)
     def run_input(self,src,doc=None):
