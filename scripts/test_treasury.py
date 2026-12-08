@@ -32,11 +32,11 @@ class TreasuryTests(unittest.TestCase):
         gold['points']=[p for p in gold['points'] if p[0]!='2026-11-13']+[['2026-11-13',1.0,3988.6,None]] # [date, ozau (1.0 for gold), usd/oz, ozag], same shape as the weekly gold points the publish wrote
         self.src=json.loads((treasury.ROOT/'inputs/treasury/2026-11-13.json').read_text())
         self.now=dt.datetime(2026,11,17,21,tzinfo=dt.timezone.utc)
-    def run_input(self,src,doc=None):
+    def run_input(self,src,doc=None,gold_seed=None):
         with tempfile.TemporaryDirectory() as d:
             Path(d,'test.json').write_text(json.dumps(src))
             target=doc if doc is not None else copy.deepcopy(self.doc)
-            treasury.apply(target,log=lambda x:None,now=self.now,inputs_dir=d)
+            treasury.apply(target,log=lambda x:None,now=self.now,inputs_dir=d,gold_seed=gold_seed)
             return target
     def test_real_golden_and_preservation(self):
         d=self.run_input(self.src)
@@ -55,8 +55,20 @@ class TreasuryTests(unittest.TestCase):
     def test_conflicting_duplicate_rejected(self):
         s=copy.deepcopy(self.src);x=copy.deepcopy(s['records'][0]);x['data']['settlements'][0]['settle']="108'000";s['records'].append(x)
         with self.assertRaises(AssertionError):self.run_input(s)
-    def test_missing_gold_retains_existing(self):
-        d=copy.deepcopy(self.doc);gold=next(r for r in d['items']if r['id']=='gold');gold['points']=[p for p in gold['points']if p[0]!='2026-11-13'];before=copy.deepcopy(d['more_v3']);self.run_input(self.src,d);self.assertEqual(d['more_v3'],before)
+    def test_stored_week_gold_fills_missing_current_gold(self):
+        d=self.run_input(self.src,gold_seed='/nonexistent-seed.json');first=copy.deepcopy(d)
+        gold=next(r for r in d['items']if r['id']=='gold');gold['points']=[p for p in gold['points']if p[0]!='2026-11-13']
+        self.assertFalse(any(p[0]=='2026-11-13' for p in gold['points']))
+        d=self.run_input(self.src,d,gold_seed='/nonexistent-seed.json')
+        for rid in ['zn','zb']:
+            row=next(r for r in d['more_v3']if r['id']==rid);ref=next(r for r in first['more_v3']if r['id']==rid)
+            self.assertEqual([w['date'] for w in row['weeks']],['2026-11-13']);self.assertEqual(row['weeks'][0]['gold_usd'],3988.6)
+            self.assertEqual(row['points'],ref['points'])
+    def test_week_with_no_gold_anywhere_is_left_out(self):
+        d=copy.deepcopy(self.doc);gold=next(r for r in d['items']if r['id']=='gold');gold['points']=[p for p in gold['points']if p[0]!='2026-11-13']
+        d['more_v3']=[r for r in d['more_v3']if r['id'] not in('zn','zb')]
+        d=self.run_input(self.src,d,gold_seed='/nonexistent-seed.json')
+        self.assertFalse([r for r in d['more_v3']if r['id'] in('zn','zb')]);self.assertFalse(any(p[0]=='2026-11-13' for r in d['items'] if r['id']=='gold' for p in r['points']))
     def test_repeat_exact(self):
         d=self.run_input(self.src);self.assertEqual(d,self.run_input(self.src,d))
 
