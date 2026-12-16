@@ -9,36 +9,133 @@ PER_SOURCE = 15
 import os; SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")))["ntfb"]
 import os
 FIX={"TheDebriefing17":"/tmp/x.html","SecScottBessent":"/tmp/b.html"}
-def get_capitalwars(u):
+# Inspect only a bounded prefix. Log recognized markers, never arbitrary response text.
+_FEED_START = re.compile(r"<(?:(?:[A-Za-z_][\w.-]*):)?(rss|feed|rdf)(?=[\s/>])", re.I)
+_HTML_START = re.compile(r"<(?:!doctype\s+html|html|head|body|title|meta|script|style|div|form|h[1-6])(?=[\s/>])", re.I)
+_PROLOG = re.compile(r"(?:<\?.*?\?>|<!--.*?-->)\s*", re.S)
+_MIME = re.compile(r"[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+")
+
+
+def feed_prefix_shape(body):
+    if not body or not body.strip("\ufeff \t\r\n"):
+        return "empty", "empty"
+    prefix = body[:4096].lstrip("\ufeff \t\r\n")
+    while m := _PROLOG.match(prefix):
+        prefix = prefix[m.end():]
+    if m := _FEED_START.match(prefix):
+        return "feed", "<" + m.group(1).lower()
+    if m := _HTML_START.match(prefix):
+        return "html", "<!doctype html" if m.group().startswith("<!") else m.group().lower()
+    if prefix.startswith(("{", "[")):
+        return "json-like", prefix[0]
+    # Ambiguous XML (e.g. a long comment or custom prolog) is still parsed as before.
+    return "unknown", "<" if prefix.startswith("<") else "other"
+
+
+def feed_fetch_diagnostic(u, meta, reason, shape, marker):
+    ct = meta.get("content_type") or ""
+    status = meta.get("status")
+    record = {
+        "host": urllib.parse.urlsplit(u).hostname,
+        "status": status if isinstance(status, int) else None,
+        "content_type": ct.lower() if len(ct) <= 80 and _MIME.fullmatch(ct) else None,
+        "route": meta.get("route", "unavailable"),
+        "reason": reason,
+        "shape": shape,
+        "prefix_marker": marker,
+    }
+    print("RSS_FETCH_FAILURE", json.dumps(record, separators=(",", ":")), file=sys.stderr)
+
+
+class FeedResponseError(RuntimeError):
+    """A fixed, safe-to-publish RSS failure description."""
+
+
+def rss_failure_description(ex):
+    if isinstance(ex, FeedResponseError):
+        return str(ex)
+    if isinstance(ex, urllib.error.HTTPError):
+        return "HTTP Error %d" % ex.code
+    if isinstance(ex, ET.ParseError):
+        line, col = ex.position
+        return "Malformed RSS/Atom XML at line %d, column %d" % (line, col)
+    if isinstance(ex, TimeoutError) or (isinstance(ex, urllib.error.URLError) and isinstance(ex.reason, TimeoutError)):
+        return "RSS fetch timed out"
+    return "RSS fetch or response processing failed"
+
+
+def reject_non_feed(u, body, meta):
+    shape, marker = feed_prefix_shape(body)
+    if shape in {"empty", "html", "json-like"}:
+        feed_fetch_diagnostic(u, meta, "not-a-feed", shape, marker)
+        meta["reported"] = True
+        raise FeedResponseError("Expected RSS/Atom; received " + shape)
+    return shape, marker
+
+
+def response_mime(headers):
+    raw = headers.get("Content-Type") if headers else None
+    return raw.partition(";")[0].strip() if raw else None
+
+
+def read_response(u, headers, timeout, meta, route):
+    if meta is not None:
+        meta.clear()
+        meta["route"] = route
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=headers), timeout=timeout) as r:
+            if meta is not None:
+                meta.update(status=r.status, content_type=response_mime(r.headers))
+            return r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as ex:
+        if meta is not None:
+            meta.update(status=ex.code, content_type=response_mime(ex.headers))
+        raise
+
+def counted_rss_items(u, body, meta):
+    shape, marker = reject_non_feed(u, body, meta)
+    try:
+        return len(list(ET.fromstring(body).iter("item")))
+    except ET.ParseError:
+        feed_fetch_diagnostic(u, meta, "strict-xml-parse-failed", shape, marker)
+        meta["reported"] = True
+        raise
+
+
+def get_capitalwars(u, meta=None):
     """Retry this source only; empty RSS is a failed fetch, never healthy."""
     import time
+    if meta is None:
+        meta = {}
     last = None
     for attempt in range(3):
         try:
-            body = urllib.request.urlopen(urllib.request.Request(u, headers=HDRS), timeout=25).read().decode("utf-8", "replace")
-            count = len(list(ET.fromstring(body).iter("item")))
+            body = read_response(u, HDRS, 25, meta, "special-direct")
+            count = counted_rss_items(u, body, meta)
             print("Capital Wars direct attempt", attempt + 1, "items", count, file=sys.stderr)
             if not count:
-                raise RuntimeError("Capital Wars feed returned 0 items")
+                raise FeedResponseError("Capital Wars feed returned 0 items")
             return body
         except Exception as ex:
             if isinstance(ex, urllib.error.HTTPError) and ex.code in (403, 429):
                 raise
             last = ex
-            print("Capital Wars direct attempt", attempt + 1, "failed:", ex, file=sys.stderr)
+            print("Capital Wars direct attempt", attempt + 1, "failed:", rss_failure_description(ex), file=sys.stderr)
             if attempt < 2:
                 time.sleep((10, 30)[attempt])
     raise last
 
-def get_superspiked(u):
+def get_superspiked(u, meta=None):
     """Official Murti RSS only. Empty HTTP 200 is failure, not fresh success."""
     import time
+    if meta is None:
+        meta = {}
     last = None
     for attempt in range(3):
         try:
-            body = urllib.request.urlopen(urllib.request.Request(u, headers=HDRS), timeout=25).read().decode("utf-8", "replace")
-            if not list(ET.fromstring(body).iter("item")):
-                raise RuntimeError("Super-Spiked feed returned 0 items")
+            body = read_response(u, HDRS, 25, meta, "special-direct")
+            if not counted_rss_items(u, body, meta):
+                raise FeedResponseError("Super-Spiked feed returned 0 items")
             return body
         except Exception as ex:
             if isinstance(ex, urllib.error.HTTPError) and ex.code in (403, 429):
@@ -48,61 +145,64 @@ def get_superspiked(u):
                 time.sleep((10, 30)[attempt])
     raise last
 
-def get_triples(u):
+def get_triples(u, meta=None):
     """Official Triple S RSS only; an empty response is not a healthy feed."""
     import time
+    if meta is None:
+        meta = {}
     last = None
     for attempt in range(3):
         try:
-            body = urllib.request.urlopen(urllib.request.Request(u, headers=HDRS), timeout=25).read().decode("utf-8", "replace")
-            count = len(list(ET.fromstring(body).iter("item")))
+            body = read_response(u, HDRS, 25, meta, "special-direct")
+            count = counted_rss_items(u, body, meta)
             print("Triple S direct attempt", attempt + 1, "items", count, file=sys.stderr)
             if not count:
-                raise RuntimeError("Triple S feed returned 0 items")
+                raise FeedResponseError("Triple S feed returned 0 items")
             return body
         except Exception as ex:
             if isinstance(ex, urllib.error.HTTPError) and ex.code in (403, 429):
                 raise
             last = ex
-            print("Triple S direct attempt", attempt + 1, "failed:", ex, file=sys.stderr)
+            print("Triple S direct attempt", attempt + 1, "failed:", rss_failure_description(ex), file=sys.stderr)
             if attempt < 2:
                 time.sleep((10, 30)[attempt])
     raise last
 
-def get(u):
+def get(u, feed_meta=None):
     if u == "https://triplesinvesting.substack.com/feed":
-        return get_triples(u)
+        return get_triples(u, feed_meta)
     if u == "https://arjunmurti.substack.com/feed":
-        return get_superspiked(u)
+        return get_superspiked(u, feed_meta)
     if u == "https://capitalwars.substack.com/feed":
-        return get_capitalwars(u)
+        return get_capitalwars(u, feed_meta)
     if os.environ.get("PROTO"):
         for k,v in FIX.items():
             if u.endswith(k): return open(v).read()
     import time
     for attempt in range(2):
         try:
-            body = urllib.request.urlopen(urllib.request.Request(u, headers=(HDRS_MIN if "savory.global" in u else HDRS)), timeout=25).read().decode("utf-8","replace")
-            return body
+            return read_response(u, HDRS_MIN if "savory.global" in u else HDRS, 25, feed_meta, "direct")
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt == 0:
                 time.sleep(25); continue
             if e.code in (403, 502) and "thesiriusreport.com" in u:
-                return get_substack_proxied(u)
+                return get_substack_proxied(u, feed_meta)
             if e.code == 403 and ("substack.com" in u or "marksdailyapple.com" in u or "hfir.com" in u or "malone.news" in u or "midwesterndoctor.com" in u or "pierrekorymedicalmusings.com" in u):
-                return get_substack_proxied(u)
+                return get_substack_proxied(u, feed_meta)
             raise
 
-def get_substack_proxied(u):
+def get_substack_proxied(u, meta=None):
     """Substack Cloudflare-blocks runner IPs. Free routes, in order:
     allorigins on the RSS feed, r.jina.ai on the archive API, allorigins on the archive API."""
     import time
     archive = u.replace("/feed", "/api/v1/archive?sort=new&offset=0&limit=15")
-    def fetch(target, tries=2, timeout=30):
+    if meta is None:
+        meta = {}
+    def fetch(target, route, tries=2, timeout=30):
         last = None
         for _ in range(tries):
             try:
-                return urllib.request.urlopen(urllib.request.Request(target, headers=HDRS), timeout=timeout).read().decode("utf-8","replace")
+                return read_response(target, HDRS, timeout, meta, route)
             except Exception as ex:
                 last = ex; time.sleep(5)
         raise last
@@ -123,18 +223,19 @@ def get_substack_proxied(u):
     def require_items(body):
         # Capital Wars can return HTTP 200 with empty RSS on runner/proxy IPs.
         # Try the next existing route; never mark that response as a healthy feed.
-        if u.startswith("https://capitalwars.substack.com/") and not list(ET.fromstring(body).iter("item")):
-            raise RuntimeError("Capital Wars feed returned 0 items")
+        if u.startswith("https://capitalwars.substack.com/"):
+            if not counted_rss_items(u, body, meta):
+                raise FeedResponseError("Capital Wars feed returned 0 items")
         return body
     try:
-        return require_items(fetch("https://api.allorigins.win/raw?url=" + urllib.parse.quote(u, safe="")))
+        return require_items(fetch("https://api.allorigins.win/raw?url=" + urllib.parse.quote(u, safe=""), "proxy-rss"))
     except Exception:
         pass
     try:
-        return require_items(synth(fetch("https://r.jina.ai/" + archive, timeout=45)))
+        return require_items(synth(fetch("https://r.jina.ai/" + archive, "proxy-archive-reader", timeout=45)))
     except Exception:
         pass
-    return require_items(synth(fetch("https://api.allorigins.win/raw?url=" + urllib.parse.quote(archive, safe=""))))
+    return require_items(synth(fetch("https://api.allorigins.win/raw?url=" + urllib.parse.quote(archive, safe=""), "proxy-archive-raw")))
 
 def feedly(u):
     """Feedly reader cache (streams API, no auth, low rate) for sites whose
@@ -229,15 +330,25 @@ def lenient_rss(x):
     if kept == 0 or kept < total: raise RuntimeError("lenient parse kept %d of %d items" % (kept, total))
     return "".join(out), kept, total
 def rss(u, s_social=False, prefer_desc=False):
-    x = get(u)
+    meta = {}
+    try:
+        x = get(u, feed_meta=meta)
+    except Exception as ex:
+        if not meta.get("reported"):
+            feed_fetch_diagnostic(u, meta, "fetch-or-validation-failed", "unknown", "unavailable")
+        raise FeedResponseError(rss_failure_description(ex)) from None
+    shape, marker = reject_non_feed(u, x, meta)
     x = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)([A-Za-z][A-Za-z0-9]*);", lambda m: html.unescape(m.group(0)) if html.unescape(m.group(0))!=m.group(0) else "", x)
     try:
         r = ET.fromstring(x)
     except ET.ParseError as _pe:
-        if u not in LENIENT_PARSE: raise
+        feed_fetch_diagnostic(u, meta, "strict-xml-parse-failed", shape, marker)
+        if u not in LENIENT_PARSE:
+            raise FeedResponseError(rss_failure_description(_pe)) from None
+        # Leave the existing Diet Doctor repair and its safe item-count failure intact.
         _lx, _kept, _total = lenient_rss(x)
-        r = ET.fromstring(_lx); PARSE_MODES[u] = "lenient kept %d of %d (strict: %s)" % (_kept, _total, str(_pe)[:50])
-        print("PARSE_MODE lenient", u, str(_pe), file=sys.stderr)
+        r = ET.fromstring(_lx); PARSE_MODES[u] = "lenient kept %d of %d (strict: %s)" % (_kept, _total, rss_failure_description(_pe))
+        print("PARSE_MODE lenient", urllib.parse.urlsplit(u).hostname, rss_failure_description(_pe), file=sys.stderr)
     out=[]
     atom = r.tag.endswith("feed")
     ns = "{http://www.w3.org/2005/Atom}"
@@ -268,7 +379,7 @@ def rss(u, s_social=False, prefer_desc=False):
     if u == "https://arjunmurti.substack.com/feed" and not out:
         raise RuntimeError("Super-Spiked feed parsed 0 items")
     if u.startswith("https://capitalwars.substack.com/") and not out:
-        raise RuntimeError("Capital Wars feed returned 0 items")
+        raise FeedResponseError("Capital Wars feed returned 0 items")
     return out
 def oembed_text(u):
     try:
