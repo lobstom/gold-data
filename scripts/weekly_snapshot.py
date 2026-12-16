@@ -6,10 +6,9 @@ No weekly price series is inferred from a monthly source.
 import argparse, copy, datetime as dt, hashlib, json, math, os
 from pathlib import Path
 import subprocess, sys, tempfile, csv, io, urllib.request
-from zoneinfo import ZoneInfo
+from refresh_window import TZ, monday_for_publish, scheduled_identity, last_completed_friday, can_freeze
 
 ROOT = Path(__file__).resolve().parent.parent
-TZ = ZoneInfo('America/Los_Angeles')
 REQUIRED = {'gold','silver','uranium','wti','brent','gas','ttf','coal','elec','housing','m2','debt','ahe','sp500','dow','mortgage','fedfunds','ust10','real10'}
 FRED = {'housing':'MSPUS','m2':'M2SL','debt':'GFDEBTN','ahe':'AHETPI','sp500':'SP500','dow':'DJIA','mortgage':'MORTGAGE30US','fedfunds':'FEDFUNDS','ust10':'DGS10','real10':'DFII10','curve':'T10Y2Y','credit':'TCMDO / GDP','m2v':'M2V','cpi':'CPIAUCNS'}
 
@@ -104,7 +103,10 @@ def metadata(doc, prev, now, log):
         out[r['id']] = dict(observation_period=r['asof'], observation_date=r['asof'], frequency=r['freq'], source=r['source'], source_url=r['source_url'], checked_at=r['source_checked_at'], fetched_at=r['source_checked_at'], metadata_generated_at=now.isoformat(), source_status='dated_browser_input', change_status=status(r, next((q for q in (prev or {}).get('data', {}).get('more_v3', []) if q['id']==r['id']), None)), series_sha256=digest(r), note=r['note'], gold_conversion=dict(usd_per_oz=r['goldusd'], convention='same completed-week average', caveat='Futures reference quote equivalent, not an investment return'))
     return out
 
-def weekly_prices(now):
+def weekly_prices(now, completed_through=None):
+    cutoff = completed_through or last_completed_friday(now.date())
+    def completed(points):
+        return [(d, v) for d, v in points if dt.date.fromisoformat(d) + dt.timedelta(days=4 - dt.date.fromisoformat(d).weekday()) <= cutoff]
     result = dict(status='partial')
     def entry(points, source, url, unit, frequency):
         points=sorted(points)
@@ -127,7 +129,7 @@ def weekly_prices(now):
         run=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-time','90',url],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=100)
         response=json.loads(run.stdout); raw=response['chartData']['USD']
         days={dt.datetime.fromtimestamp(t/1000,dt.timezone.utc).date():float(v) for t,v in raw if v is not None}
-        cutoff=now.date()-dt.timedelta(days=(now.weekday()-4 if now.weekday()>=5 else now.weekday()+3))  # most recent completed Friday
+
         groups={}
         for day,value in sorted(days.items()):
             if day.weekday()>4 or day>cutoff: continue
@@ -150,7 +152,7 @@ def weekly_prices(now):
             data=urllib.request.urlopen(req,timeout=90).read()
             book=xlrd.open_workbook(file_contents=data); sheet=book.sheet_by_name('Data 1')
             points=[(xlrd.xldate_as_datetime(sheet.cell_value(i,0),book.datemode).date().isoformat(),float(sheet.cell_value(i,1))) for i in range(3,sheet.nrows) if sheet.cell_type(i,0)==xlrd.XL_CELL_DATE and isinstance(sheet.cell_value(i,1),(float,int))]
-            result[rid]=entry(points,'EIA '+title+' weekly average',url,'USD/bbl','weekly average, week ending Friday')
+            result[rid]=entry(completed(points),'EIA '+title+' weekly average',url,'USD/bbl','weekly average, week ending Friday')
             result[rid]['note']='Latest source-published completed week; not necessarily the immediately preceding Friday. No carry-forward or monthly gold denominator.'
         except Exception as e:
             result[rid]=dict(status='unavailable',source_url=url,error=str(e),checked_at=now.isoformat())
@@ -201,7 +203,7 @@ def weekly_prices(now):
     ]
     for rid,unit,source,url,frequency,fetch,is_rate in extra:
         try:
-            pts=wo._cached(rid, fetch)
+            pts=completed(wo._cached(rid, fetch))
             result[rid]=rate_entry(pts,source,url,unit,frequency) if is_rate else entry(pts,source,url,unit,frequency)
         except Exception as e:
             result[rid]=dict(status='unavailable',source=source,source_url=url,error=str(e),checked_at=now.isoformat())
@@ -211,13 +213,13 @@ def weekly_prices(now):
     result['extended_coverage']='Extended weekly set covers rows with genuine weekly/daily free sources. Silver, TTF, coal, electricity, housing, M2, wages, CPI, credit/GDP, Case-Shiller, DXY and the gold/silver ratio stay monthly/quarterly: no genuine free weekly source. Weekly silver conversion does not exist, so weekly points carry no oz Ag value.'
     return result
 
-def create(doc, prev, now, kind, source_commit, log=''):
+def create(doc, prev, now, kind, source_commit, log='', snapshot_date=None):
     validate(doc)
-    return dict(schema_version=1, kind=kind, snapshot_date=now.date().isoformat(), captured_at=now.isoformat(), timezone=str(TZ),
+    return dict(schema_version=1, kind=kind, snapshot_date=(snapshot_date or now.date()).isoformat(), captured_at=now.isoformat(), timezone=str(TZ),
         complete=True, source_commit=source_commit, data_sha256=digest(doc), previous_snapshot=prev.get('_path') if prev else None,
         data=doc, series=metadata(doc,prev,now,log),
         weekly_prices=dict(status='not_collected'),
-        notes=['Monday observation vintage for Wednesday issue. Use this exact snapshot for chart and text.',
+        notes=['Weekly observation vintage for Wednesday issue. Use this exact snapshot for chart and text; check the actual capture time.',
                'New source observation, revision, unchanged and retrieval failure are different states.',
                'Baseline has no prior frozen Monday. Never infer zero weekly movement from unchanged monthly data.',
                'Percentage rates change in percentage points or basis points, not price percent.',
@@ -242,13 +244,20 @@ def self_test():
     print('PASS: legacy schema, finite values, baseline, unchanged, revision, digest, NaN rejection')
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--publish',action='store_true'); p.add_argument('--self-test',action='store_true'); args=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--publish',action='store_true'); p.add_argument('--self-test',action='store_true'); p.add_argument('--scheduled',action='store_true'); args=p.parse_args()
     if args.self_test: self_test(); return
-    now=dt.datetime.now(TZ); monday=now.date()-dt.timedelta(days=now.weekday())
-    if args.publish and now.weekday()!=0: raise SystemExit('Publishing allowed on Monday only; use manual test for other days')
+    now=dt.datetime.now(TZ)
+    if args.scheduled and not args.publish:
+        raise SystemExit('--scheduled requires --publish')
+    try:
+        schedule = scheduled_identity(os.environ) if args.scheduled else ()
+        monday = monday_for_publish(now, *schedule) if args.publish else None
+    except (ValueError, OSError, KeyError) as e:
+        raise SystemExit(str(e)) from e
+    completed_through = last_completed_friday(monday or now.date())
     dest = ROOT/'snapshots'/(monday.isoformat()+'.json') if args.publish else ROOT/'snapshots'/'tests'/(now.strftime('%Y-%m-%dT%H%M%S')+'.json')
     # Never replace a published vintage, including manual reruns.
-    if dest.exists():
+    if not (can_freeze(ROOT/'snapshots', dest) if args.publish else not dest.exists()):
         print('Snapshot already frozen, leaving data and manifest unchanged:',dest.relative_to(ROOT)); return
     prev=None
     candidates=sorted((ROOT/'snapshots').glob('????-??-??.json'))
@@ -269,18 +278,18 @@ def main():
         sys.path.insert(0,str(ROOT/'scripts'))
         import weekly_overlay
         print('weekly overlay starting', dt.datetime.now(TZ).isoformat(), flush=True)
-        weekly_overlay.apply(doc, log=lambda m: print(m, flush=True))
+        weekly_overlay.apply(doc, log=lambda m: print(m, flush=True), completed_through=completed_through)
         print('weekly overlay done', dt.datetime.now(TZ).isoformat(), flush=True)
         import copper
         copper.apply(doc, log=lambda m: print(m, flush=True), now=now)
         import lumber
         lumber.apply(doc, log=lambda m: print(m, flush=True), now=now)
         import treasury
-        treasury.apply(doc, log=lambda m: print(m, flush=True), now=now)
+        treasury.apply(doc, log=lambda m: print(m, flush=True), now=now, completed_through=completed_through)
         doc=validate(doc)
-    snap=create(doc,prev,now,'monday' if args.publish else 'test',os.environ.get('GITHUB_SHA','local'),run.stdout)
+    snap=create(doc,prev,now,'monday' if args.publish else 'test',os.environ.get('GITHUB_SHA','local'),run.stdout,snapshot_date=monday)
     print('weekly_prices starting', dt.datetime.now(TZ).isoformat(), flush=True)
-    snap['weekly_prices']=weekly_prices(now)
+    snap['weekly_prices']=weekly_prices(now, completed_through=completed_through)
     print('weekly_prices done', dt.datetime.now(TZ).isoformat(), flush=True)
     # Effective-view metadata is separate from immutable market observations.
     import freshness_report
@@ -297,6 +306,9 @@ def main():
     if args.publish:
         atomic(ROOT/'data.json',doc); atomic(ROOT/'snapshots'/'latest.json',manifest)
     else: atomic(ROOT/'snapshots'/'test-latest.json',manifest)
+    if output := os.environ.get('GITHUB_OUTPUT'):
+        with open(output, 'a', encoding='utf-8') as fh:
+            fh.write('frozen=true\n')
     print('SNAPSHOT',json.dumps(manifest))
 
 if __name__=='__main__': main()

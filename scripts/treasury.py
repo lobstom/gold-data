@@ -21,10 +21,14 @@ NOTE = ('CME final daily settlements, decimal quote per $100 face. Gold equivale
         'value or total return. Invoice pricing also uses a conversion factor and accrued interest. '
         'At least three dated final daily settlements per completed week. No silver or real-dollar '
         'conversion. Free browser history currently starts November 9, 2026; earlier requests were '
-        'empty. The first weekly point is November 13, 2026. Weeks with no gold price that week are left out (the week ending November 27, 2026 has none). ' + RULE)
+        'empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value '
+        'in either the stored model or the Treasury gold seed are left out. ')
+NOV27_NOTE = ('For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching '
+              'weekly value. World Gold Council history has five daily observations for that week, averaging '
+              '$3,594.16 per troy ounce; that average is not used in this series. ')
 
 
-def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
+def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None, completed_through=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     directory = Path(inputs_dir) if inputs_dir else ROOT / 'inputs' / 'treasury'
     gold = {p[0]: p[2] for r in doc['items'] if r['id'] == 'gold' for p in r['points']}
@@ -46,7 +50,7 @@ def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
         assert src['schema_version'] == 1
         captured = dt.datetime.fromisoformat(src['captured_at'])
         assert captured.utcoffset() is not None and captured <= now
-        fetched.append(src['captured_at'])
+        used = False
         for item in src['records']:
             product = item['product']
             assert product in PRODUCTS
@@ -55,7 +59,11 @@ def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
                 continue
             assert data['reportType'] == 'Final'
             date = dt.datetime.strptime(data['tradeDate'], '%m/%d/%Y').date()
-            assert date < now.date() and date.weekday() < 5
+            assert date.weekday() < 5
+            if completed_through is not None and date > completed_through:
+                continue
+            assert date < now.date()
+            used = True
             symbol = PRODUCTS[product][0]
             contract = select_contract(symbol, date)
             code = {'H': 'MAR', 'M': 'JUN', 'U': 'SEP', 'Z': 'DEC'}[contract[-3]]
@@ -70,17 +78,20 @@ def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
             if key in daily:
                 assert daily[key] == (quote, contract), 'conflicting dated input'
             daily[key] = (quote, contract)
+        if used:
+            fetched.append(src['captured_at'])
     if not daily:
         log('::warning::Treasury futures: no dated input; existing rows retained')
         return []
     added = []
+    note = NOTE + (NOV27_NOTE if (completed_through or now.date()) >= dt.date(2026,11,27) and '2026-11-27' not in gold else '') + RULE
     for product, (symbol, rid, label, slug) in PRODUCTS.items():
         grouped = {}
         for (pid, date), (quote, contract) in sorted(daily.items()):
             if pid != product:
                 continue
             friday = date + dt.timedelta(days=4 - date.weekday())
-            if friday >= now.date():
+            if friday >= now.date() or (completed_through is not None and friday > completed_through):
                 continue
             grouped.setdefault(friday.isoformat(), []).append((date, quote, contract))
         weeks = []
@@ -103,12 +114,12 @@ def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
             continue
         latest = weeks[-1]
         row = {'id': rid, 'label': label, 'unit': '$100k face (reference)', 'treasury': True,
-               'freq': 'completed-week average of final settlements; first week 2026-11-13; weeks with no gold price that week are left out',
+               'freq': 'completed-week average of final settlements; first week 2026-11-13; weeks without a matching weekly gold value in the stored model or Treasury gold seed are left out',
                'asof': latest['date'], 'usd': latest['reference_usd_per_100k_face'],
                'ozau': latest['oz_per_100k_face'], 'ozag': None, 'goldusd': latest['gold_usd'],
                'quote_per_100_face': latest['quote_per_100_face'], 'contract': latest['contract'],
                'points': [[w['date'], w['oz_per_100k_face'], w['reference_usd_per_100k_face'], None] for w in weeks],
-               'weeks': weeks, 'roll_rule': RULE, 'note': NOTE,
+               'weeks': weeks, 'roll_rule': RULE, 'note': note,
                'source': 'CME Group final settlements, browser-captured dated inputs',
                'source_url': 'https://www.cmegroup.com/markets/interest-rates/us-treasury/' + slug + '/settlements',
                'source_checked_at': max(fetched), 'source_input_directory': 'inputs/treasury/'}
@@ -124,5 +135,5 @@ def apply(doc, log=print, now=None, inputs_dir=None, gold_seed=None):
         added.append(rid)
         log(rid + ': ' + latest['contract'] + ', ' + latest['date'] + ', ' + str(latest['daily_count']) + ' finals')
     if added:
-        doc.setdefault('v3_notes', {})['treasury_futures'] = NOTE
+        doc.setdefault('v3_notes', {})['treasury_futures'] = note
     return added
