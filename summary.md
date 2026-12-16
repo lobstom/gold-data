@@ -7,15 +7,15 @@ This file is a compact, dated summary of that model. It is generated from the fr
 - Full dataset (JSON): https://data.notimeforbull.com/data.json
 - Machine-readable version of this summary: https://data.notimeforbull.com/summary.json
 - Frozen Monday snapshot manifest: https://data.notimeforbull.com/snapshots/latest.json
-- Dataset last built: 2026-12-07. Summary generated: 2026-12-08.
+- Dataset last built: 2026-12-15. Summary generated: 2026-12-15.
 
 ## Money
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Gold | $3,686 per oz | 1.000 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| Gold | $3,759 per oz | 1.000 oz | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
 | Silver | $47.40 per oz | 0.01241 oz | 2026-11 | monthly avg |
-| US dollar | $1.00 | 0.0002713 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| US dollar | $1.00 | 0.000266 oz | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
 | US Dollar Index | 102.8 pts | not priced in gold | 2026-11 | monthly avg |
 | Velocity of M2 (nominal GDP / M2) | 1.419 | not priced in gold | 2026-07 | quarterly, seasonally adjusted |
 
@@ -31,9 +31,9 @@ Velocity of M2 (nominal GDP / M2): Velocity of M2 is quarterly nominal GDP divid
 | --- | --- | --- | --- | --- |
 | Copper (LME grade A) | $13,109 per tonne | 3.431 oz | 2026-11 | monthly avg |
 | Uranium U3O8 (spot) | $89.78 per lb | 0.0235 oz | 2026-11-30 | month-end spot average (UxC/TradeTech via Cameco) |
-| Crude oil (WTI) | $86.90 per bbl | 0.02274 oz | 2026-11 | monthly avg |
-| Crude oil (Brent) | $95.30 per bbl | 0.02494 oz | 2026-11 | monthly avg |
-| Natural gas (US) | $2.94 per MMBtu | 0.0007694 oz | 2026-11 | monthly avg |
+| Crude oil (WTI) | $85.35 per bbl | 0.02315 oz | 2026-12-04 | monthly avg; weekly since 2026-12-04 |
+| Crude oil (Brent) | $99.13 per bbl | 0.02689 oz | 2026-12-04 | monthly avg; weekly since 2026-12-04 |
+| Natural gas (US) | $2.94 per MMBtu | 0.0007975 oz | 2026-12-04 | monthly avg; weekly since 2026-12-04 |
 | Natural gas (Europe, TTF) | $28.37 per MMBtu | 0.007425 oz | 2026-11 | monthly avg |
 | Coal (Australian, Newcastle) | $146.40 per tonne | 0.03831 oz | 2026-11 | monthly avg |
 | Lumber (LBR rolling futures; since Sep 2022) | $523.67 per 1,000 board ft | 0.1371 oz | 2026-11 | monthly avg |
@@ -54,28 +54,28 @@ US home price index vs gold: the S&P CoreLogic Case-Shiller US National Home Pri
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| S&P 500 (price index) | 7,370.6 pts | 1.999 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
-| Dow Jones Industrial Average | 50,987.0 pts | 13.8 oz | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| S&P 500 (price index) | 7,170.1 pts | 1.907 oz | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
+| Dow Jones Industrial Average | 50,007.0 pts | 13.3 oz | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
 | Bitcoin (Coinbase BTC-USD) | $67,306 per BTC | 17.6 oz | 2026-11 | monthly avg |
-| 10Y Treasury futures (ZN reference quote) | 105.815625 per $100 face; $105,815.62 reference per $100k face | 28.7 oz | 2026-12-04 | completed-week average of final settlements; history from 2026-11-13 |
-| Treasury bond futures (ZB reference quote) | 106.012500 per $100 face; $106,012.50 reference per $100k face | 28.8 oz | 2026-12-04 | completed-week average of final settlements; history from 2026-11-13 |
+| 10Y Treasury futures (ZN reference quote) | 106.321875 per $100 face; $106,321.88 reference per $100k face | 28.3 oz | 2026-12-11 | completed-week average of final settlements; first week 2026-11-13; weeks without a matching weekly gold value in the stored model or Treasury gold seed are left out |
+| Treasury bond futures (ZB reference quote) | 107.050000 per $100 face; $107,050.00 reference per $100k face | 28.5 oz | 2026-12-11 | completed-week average of final settlements; first week 2026-11-13; weeks without a matching weekly gold value in the stored model or Treasury gold seed are left out |
 | Avg hourly earnings (production workers) | $32.86 per hour | 0.0086 oz | 2026-11 | monthly |
 | US M2 money supply | $23.53 trillion | 5.73 billion oz | 2026-10 | monthly, seasonally adjusted |
 
-10Y Treasury futures (ZN reference quote): CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
+10Y Treasury futures (ZN reference quote): CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value in either the stored model or the Treasury gold seed are left out. For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching weekly value. World Gold Council history has five daily observations for that week, averaging $3,594.16 per troy ounce; that average is not used in this series. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 
-Treasury bond futures (ZB reference quote): CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
+Treasury bond futures (ZB reference quote): CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value in either the stored model or the Treasury gold seed are left out. For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching weekly value. World Gold Council history has five daily observations for that week, averaging $3,594.16 per troy ounce; that average is not used in this series. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 
 ## Debt and the Fed's balance sheet
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| Who owns the federal debt (and the Fed's balance sheet) | $40.81 trillion | 11.07 billion oz | 2026-12-04 | quarter-end stock (annual before 1966); weekly since 2026-10-30 |
+| Who owns the federal debt (and the Fed's balance sheet) | $40.81 trillion | 10.86 billion oz | 2026-12-11 | quarter-end stock (annual before 1966); weekly since 2026-10-30 |
 | Federal debt held by the public | $31.71 trillion | 7.50 billion oz | 2026-06-30 | quarter-end stock |
 | Federal debt held by government accounts | $7.76 trillion | 1.83 billion oz | 2026-06-30 | quarter-end stock |
-| Fed total assets | $6.74 trillion | 1.83 billion oz | 2026-12-02 | month-end: last weekly stock; weekly since 2026-12-02 |
-| Treasuries held by the Fed | $4.60 trillion | 1.25 billion oz | 2026-12-02 | month-end: last weekly stock; weekly since 2026-12-02 |
-| US total credit market debt / GDP | 365% | not priced in gold | 2026-04 | quarterly |
+| Fed total assets | $6.74 trillion | 1.79 billion oz | 2026-12-09 | month-end: last weekly stock; weekly since 2026-12-02 |
+| Treasuries held by the Fed | $4.60 trillion | 1.22 billion oz | 2026-12-09 | month-end: last weekly stock; weekly since 2026-12-02 |
+| US total credit market debt / GDP | 365% | not priced in gold | 2026-07 | quarterly |
 
 Who owns the federal debt (and the Fed's balance sheet): Ownership split: approximate quarter end. Fed stocks use the last Wednesday in the quarter-end month. Foreign holders are US Treasury TIC estimates of foreign holdings of Treasury securities at quarter-end months (official vs private/other). Other domestic holders are a residual: total debt minus government accounts minus Fed Treasuries minus TIC foreign holdings. TIC and Treasury/Fed debt definitions differ, so the residual is approximate. Non-Treasury Fed assets are NOT federal debt. Dollar-equivalent gold, not gold owned.
 
@@ -91,19 +91,19 @@ Treasuries held by the Fed: Dollar-equivalent in gold, not gold owned. Stock div
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
-| 30Y mortgage (PMMS); all-term MIRS proxy before 1971 | 7.21% | not priced in gold | 2026-12-03 | weekly PMMS; annual all-term proxy 1963-1970 |
-| Fed funds (effective); discount rate before 1954 | 3.89% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
-| US 10Y Treasury yield | 5.035% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
-| US 10Y real yield (TIPS) | 2.88% | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
-| Yield curve: 10Y minus 2Y Treasury (pp) | 0.21 pp | not priced in gold | 2026-12-04 | completed-week average (2026-11-30 to 2026-12-04); not Friday close |
+| 30Y mortgage (PMMS); all-term MIRS proxy before 1971 | 7.23% | not priced in gold | 2026-12-10 | weekly PMMS; annual all-term proxy 1963-1970 |
+| Fed funds (effective); discount rate before 1954 | 3.99% | not priced in gold | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
+| US 10Y Treasury yield | 4.95% | not priced in gold | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
+| US 10Y real yield (TIPS) | 2.834% | not priced in gold | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
+| Yield curve: 10Y minus 2Y Treasury (pp) | 0.17 pp | not priced in gold | 2026-12-11 | completed-week average (2026-12-07 to 2026-12-11); not Friday close |
 
 ## Ratios and price indexes
 
 | Series | Latest | In gold | As of | Frequency |
 | --- | --- | --- | --- | --- |
 | Gold / silver ratio (oz Ag per oz Au) | 80.6 | not priced in gold | 2026-11 | monthly avg |
-| Gold / oil ratio (WTI bbl per oz Au) | 44.0 | not priced in gold | 2026-11 | monthly avg |
-| US CPI (all items, 1982-84=100) | 337.5 | not priced in gold | 2026-10 | monthly |
+| Gold / oil ratio (WTI bbl per oz Au) | 43.2 | not priced in gold | 2026-12-04 | monthly avg; weekly since 2026-12-04 |
+| US CPI (all items, 1982-84=100) | 336.0 | not priced in gold | 2026-11 | monthly |
 
 ## Sources and conventions
 
@@ -115,7 +115,7 @@ Treasuries held by the Fed: Dollar-equivalent in gold, not gold owned. Stock div
 - Debt: federal debt and ownership split from Treasury/Fed sources; Fed balance sheet from H.4.1.
 - US Dollar Index rebuilt from Fed G.5 exchange rates with ICE weights, spliced with the Fed major-currencies index before 1980; levels before 1998 are approximate.
 - Fed Treasuries are part of Fed assets and public debt; public debt includes Fed and foreign holders. Government-account debt plus public debt equals total debt at matching dates. Do not add overlapping rows.
-- CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
+- CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value in either the stored model or the Treasury gold seed are left out. For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching weekly value. World Gold Council history has five daily observations for that week, averaging $3,594.16 per troy ounce; that average is not used in this series. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 - Latest uranium may use an earlier month's average metal price. This is not a same-day spot ratio.
 - Points after each row's monthly/quarterly history are genuine completed-week observations (Friday-labeled; at least 3 business days for averages). Priced in gold using the same week's World Gold Council weekly average. Stocks (debt, Fed balance sheet) are end-of-week or source-published weekly observations, not averages. Nothing is forward-filled from monthly data; rows without a weekly source keep their existing cadence.
 - No free weekly silver source exists, so weekly points carry no oz Ag value: silver denomination of weekly points ends at the last monthly point, and row-level oz Ag keeps the last monthly conversion. Gold and USD denominations are genuine weekly.
@@ -142,7 +142,7 @@ As of 2026-11, Silver: 0.012405 troy oz of gold per oz, 63.1% below its 1791-07-
 
 ### US dollar
 
-As of 2026-12-04, US dollar: 0.00027127 troy oz of gold per $1, 99.4% below its 1791-07-01 to 2026-12-04 time-weighted median of 0.048379 troy oz of gold per $1 (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual history derived from the gold series.
+As of 2026-12-11, US dollar: 0.00026601 troy oz of gold per $1, 99.5% below its 1791-07-01 to 2026-12-11 time-weighted median of 0.048379 troy oz of gold per $1 (No Time For Bull model; completed-week average (2026-12-07 to 2026-12-11); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual history derived from the gold series.
 
 US dollar priced in gold: 1 USD = 1 / gold price in USD. Derived from this page's gold row (same sources and dates: World Bank monthly averages, MeasuringWorth annual history before 1960); not a separate data series.
 
@@ -178,19 +178,19 @@ As of 2026-11-30, Uranium U3O8 (spot): 0.023496 troy oz of gold per lb, 21.6% be
 
 ### Crude oil (WTI)
 
-As of 2026-11, Crude oil (WTI): 0.022743 troy oz of gold per bbl, 55.8% below its 1861-07-01 to 2026-11-01 time-weighted median of 0.051429 troy oz of gold per bbl (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1982, annual oil history.
+As of 2026-12-04, Crude oil (WTI): 0.023153 troy oz of gold per bbl, 55.0% below its 1861-07-01 to 2026-12-04 time-weighted median of 0.051429 troy oz of gold per bbl (No Time For Bull model; monthly avg; weekly since 2026-12-04). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1982, annual oil history.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Crude oil (Brent)
 
-As of 2026-11, Crude oil (Brent): 0.024941 troy oz of gold per bbl, 49.0% below its 1861-07-01 to 2026-11-01 time-weighted median of 0.048857 troy oz of gold per bbl (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual oil proxy.
+As of 2026-12-04, Crude oil (Brent): 0.026891 troy oz of gold per bbl, 45.0% below its 1861-07-01 to 2026-12-04 time-weighted median of 0.048857 troy oz of gold per bbl (No Time For Bull model; monthly avg; weekly since 2026-12-04). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual oil proxy.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Natural gas (US)
 
-As of 2026-11, Natural gas (US): 0.00076943 troy oz of gold per MMBtu, 79.4% below its 1922-07-01 to 2026-11-01 time-weighted median of 0.00373 troy oz of gold per MMBtu (No Time For Bull model; monthly avg). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual wellhead proxy.
+As of 2026-12-04, Natural gas (US): 0.00079753 troy oz of gold per MMBtu, 78.6% below its 1922-07-01 to 2026-12-04 time-weighted median of 0.00373 troy oz of gold per MMBtu (No Time For Bull model; monthly avg; weekly since 2026-12-04). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1960, annual wellhead proxy.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -236,13 +236,13 @@ US home price index vs gold: the S&P CoreLogic Case-Shiller US National Home Pri
 
 ### S&P 500 (price index)
 
-As of 2026-12-04, S&P 500 price-index level: 1.9994 troy oz of gold per index pt, 304.0% above its 1871-01-01 to 2026-12-04 time-weighted median of 0.49492 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-12-11, S&P 500 price-index level: 1.9073 troy oz of gold per index pt, 285.4% above its 1871-01-01 to 2026-12-11 time-weighted median of 0.49492 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-12-07 to 2026-12-11); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
 ### Dow Jones Industrial Average
 
-As of 2026-12-04, Dow Jones price-index level: 13.831 troy oz of gold per index pt, 140.6% above its 1885-02-01 to 2026-12-04 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-11-30 to 2026-12-04); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
+As of 2026-12-11, Dow Jones price-index level: 13.302 troy oz of gold per index pt, 131.4% above its 1885-02-01 to 2026-12-11 time-weighted median of 5.7489 troy oz of gold per index pt (No Time For Bull model; completed-week average (2026-12-07 to 2026-12-11); not Friday close). Full-history comparison; histories may include proxies. See this row's source and method notes.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -256,7 +256,7 @@ As of 2026-11, Bitcoin (Coinbase BTC-USD): 17.615 troy oz of gold per BTC, 72.8%
 
 Fewer than 24 valid observations; no historical comparison.
 
-CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
+CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value in either the stored model or the Treasury gold seed are left out. For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching weekly value. World Gold Council history has five daily observations for that week, averaging $3,594.16 per troy ounce; that average is not used in this series. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -264,7 +264,7 @@ CME final daily settlements, decimal quote per $100 face. Gold equivalent per $1
 
 Fewer than 24 valid observations; no historical comparison.
 
-CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
+CME final daily settlements, decimal quote per $100 face. Gold equivalent per $100,000 face = 1,000 x weekly mean decimal quote / same-week World Gold Council gold USD/oz. Futures reference quote only: not margin, invested capital, delivery invoice price, cash bond value or total return. Invoice pricing also uses a conversion factor and accrued interest. At least three dated final daily settlements per completed week. No silver or real-dollar conversion. Free browser history currently starts November 9, 2026; earlier requests were empty. The first weekly point is November 13, 2026. Weeks without a matching weekly gold value in either the stored model or the Treasury gold seed are left out. For the week ending November 27, 2026, the stored model and Treasury gold seed have no matching weekly value. World Gold Council history has five daily observations for that week, averaging $3,594.16 per troy ounce; that average is not used in this series. Switch to the next quarterly delivery contract on the first Monday on or after the 20th of the month before delivery; one contract for the full week. No back-adjustment. Roll weeks are marked; a level change at a roll is not an investment return.
 
 [Existing model, sources and notes](https://www.notimeforbull.com/prices/)
 
@@ -282,7 +282,7 @@ As of 2026-10, US M2 money supply: 5.7327 billion troy oz of gold, 40.2% below i
 
 ### Who owns the federal debt (and the Fed's balance sheet)
 
-As of 2026-12-04, Total federal debt: 11.07 billion troy oz of gold, 25.8% above its 1939-06-30 to 2026-12-04 time-weighted median of 8.7972 billion troy oz of gold (No Time For Bull model; quarter-end stock (annual before 1966); weekly since 2026-10-30). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1966, annual fiscal-year history. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-11, Total federal debt: 10.855 billion troy oz of gold, 23.4% above its 1939-06-30 to 2026-12-11 time-weighted median of 8.7972 billion troy oz of gold (No Time For Bull model; quarter-end stock (annual before 1966); weekly since 2026-10-30). Full-history comparison; histories may include proxies. See this row's source and method notes. Before 1966, annual fiscal-year history. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Ownership split: approximate quarter end. Fed stocks use the last Wednesday in the quarter-end month. Foreign holders are US Treasury TIC estimates of foreign holdings of Treasury securities at quarter-end months (official vs private/other). Other domestic holders are a residual: total debt minus government accounts minus Fed Treasuries minus TIC foreign holdings. TIC and Treasury/Fed debt definitions differ, so the residual is approximate. Non-Treasury Fed assets are NOT federal debt. Dollar-equivalent gold, not gold owned.
 
@@ -306,7 +306,7 @@ Dollar-equivalent in gold, not gold owned. Stock divided by same-month average m
 
 ### Fed total assets
 
-As of 2026-12-02, Fed total assets: 1.8278 billion troy oz of gold, 21.8% below its 2002-12-25 to 2026-12-02 time-weighted median of 2.33717 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-09, Fed total assets: 1.7937 billion troy oz of gold, 23.3% below its 2002-12-25 to 2026-12-09 time-weighted median of 2.33717 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Dollar-equivalent in gold, not gold owned. Stock divided by same-month average metal price. Overlaps other balance rows; do not sum.
 
@@ -314,7 +314,7 @@ Dollar-equivalent in gold, not gold owned. Stock divided by same-month average m
 
 ### Treasuries held by the Fed
 
-As of 2026-12-02, Treasuries held by the Fed: 1.247 billion troy oz of gold, 25.5% below its 2002-12-25 to 2026-12-02 time-weighted median of 1.67461 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
+As of 2026-12-09, Treasuries held by the Fed: 1.2242 billion troy oz of gold, 26.9% below its 2002-12-25 to 2026-12-09 time-weighted median of 1.67461 billion troy oz of gold (No Time For Bull model; month-end: last weekly stock; weekly since 2026-12-02). Full-history comparison; histories may include proxies. See this row's source and method notes. Dollar-equivalent in gold, not gold owned; overlapping balance rows must not be added.
 
 Dollar-equivalent in gold, not gold owned. Stock divided by same-month average metal price. Overlaps other balance rows; do not sum.
 
