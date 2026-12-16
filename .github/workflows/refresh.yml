@@ -26,21 +26,29 @@ jobs:
         run: python -m unittest discover -s scripts -p test_freshness_report.py
       - name: Test dated Treasury futures inputs and roll rules
         run: python -m unittest discover -s scripts -p test_treasury.py
+      - name: Test weekly release window and freeze guards
+        run: python -m unittest discover -s scripts -p test_refresh_window.py
       - name: Fetch, validate and freeze snapshot
+        id: freeze
         env:
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          PUBLISH: ${{ inputs.publish }}
+          REFRESH_CRON: ${{ github.event.schedule }}
         run: |
-          if [ "$PUBLISH" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python -u scripts/weekly_snapshot.py --publish --scheduled
+          elif [ "$PUBLISH" = "true" ]; then
             python -u scripts/weekly_snapshot.py --publish
           else
             python -u scripts/weekly_snapshot.py
           fi
       - name: Report effective-row observation vintages
+        if: ${{ steps.freeze.outputs.frozen == 'true' }}
         run: python scripts/freshness_report.py
       - name: Build dated model summary
+        if: ${{ steps.freeze.outputs.frozen == 'true' }}
         run: python scripts/build_summary.py
       - name: Commit validated output
-        if: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        if: ${{ steps.freeze.outputs.frozen == 'true' && (github.event_name == 'schedule' || inputs.publish == true) }}
         run: |
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
