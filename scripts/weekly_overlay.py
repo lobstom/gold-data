@@ -403,7 +403,7 @@ def _month_end(iso):
     return (dt.date(ny, nm, 1) - dt.timedelta(days=1)).isoformat()
 
 
-def apply(doc, log=print):
+def apply(doc, log=print, completed_through=None):
     """Append weekly points to supported rows of a built data.json doc. Returns applied row ids.
     Weekly points start after the month of each row's last existing point, so a weekly
     observation never duplicates a period its monthly/quarterly history already covers.
@@ -414,6 +414,8 @@ def apply(doc, log=print):
     last_monthly_gold_date = gold_row["points"][-1][0]
 
     gw = wgc_weekly_gold(dt.date.fromisoformat(last_monthly_gold_date))
+    if completed_through is not None:
+        gw = [(d, v) for d, v in gw if dt.date.fromisoformat(d) <= completed_through]
     if not gw:
         raise ValueError("WGC weekly gold unavailable; refusing to overlay without a gold anchor")
     gold_weekly = dict(gw)
@@ -473,7 +475,11 @@ def apply(doc, log=print):
             log(f"::warning::{rid} weekly fetch failed ({src}): {e}; row left on existing cadence")
             continue
         cutoff = _weekly_cutoff(row["points"])
-        new = [(f, v) for f, v in pts if f > cutoff]
+        def within_completed_week(label):
+            day = dt.date.fromisoformat(label)
+            friday = day + dt.timedelta(days=4 - day.weekday())
+            return completed_through is None or friday <= completed_through
+        new = [(f, v) for f, v in pts if f > cutoff and within_completed_week(f)]
         if not new:
             log(f"{rid}: no new completed weeks")
             continue
