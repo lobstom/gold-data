@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-19T14:44:06.735+00:00",
+  "source_method": "CME free public browser JSON, final settlements",
+  "source_endpoints": {
+    "316": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/316/FUT",
+    "307": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/307/FUT"
+  },
+  "records": [
+    {
+      "product": 316,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "106'230",
+            "high": "107'030B",
+            "low": "106'205A",
+            "last": "106'315B",
+            "change": "+'055",
+            "settle": "107'005",
+            "volume": "742",
+            "openInterest": "61,751"
+          },
+          {
+            "month": "MAR 27",
+            "open": "106'210",
+            "high": "107'010",
+            "low": "106'160",
+            "last": "107'010",
+            "change": "+'055",
+            "settle": "106'290",
+            "volume": "1,483,458",
+            "openInterest": "6,213,448"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'185",
+            "high": "106'300B",
+            "low": "106'095",
+            "last": "106'245B",
+            "change": "+'055",
+            "settle": "106'265",
+            "volume": "240",
+            "openInterest": "259"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "1,484,440",
+            "openInterest": "6,275,458"
+          }
+        ],
+        "updateTime": "Monday, 14 Dec 2026 07:00 AM",
+        "dsHeader": "10-Year T-Note Future",
+        "reportType": "Final",
+        "tradeDate": "12/14/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 316,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "107'030",
+            "high": "107'095B",
+            "low": "106'300A",
+            "last": "107'080A",
+            "change": "+'055",
+            "settle": "107'060",
+            "volume": "6,653",
+            "openInterest": "61,458"
+          },
+          {
+            "month": "MAR 27",
+            "open": "107'000",
+            "high": "107'065",
+            "low": "106'255",
+            "last": "107'030",
+            "change": "+'055",
+            "settle": "107'025",
+            "volume": "1,840,233",
+            "openInterest": "6,243,806"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'275",
+            "high": "107'035B",
+            "low": "106'240",
+            "last": "107'000B",
+            "change": "+'060",
+            "settle": "107'005",
+            "volume": "109",
+            "openInterest": "285"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "1,846,995",
+            "openInterest": "6,305,549"
+          }
+        ],
+        "updateTime": "Tuesday, 15 Dec 2026 07:00 AM",
+        "dsHeader": "10-Year T-Note Future",
+        "reportType": "Final",
+        "tradeDate": "12/15/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 316,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "107'095",
+            "high": "107'100B",
+            "low": "106'250A",
+            "last": "106'260B",
+            "change": "-'110",
+            "settle": "106'270",
+            "volume": "1,037",
+            "openInterest": "54,959"
+          },
+          {
+            "month": "MAR 27",
+            "open": "107'035",
+            "high": "107'070",
+            "low": "106'205",
+            "last": "106'220",
+            "change": "-'110",
+            "settle": "106'235",
+            "volume": "1,653,914",
+            "openInterest": "6,287,870"
+          },
+          {
+            "month": "JUN 27",
+            "open": "107'005",
+            "high": "107'045B",
+            "low": "106'200A",
+            "last": "106'210A",
+            "change": "-'110",
+            "settle": "106'215",
+            "volume": "16",
+            "openInterest": "317"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "1,654,967",
+            "openInterest": "6,343,146"
+          }
+        ],
+        "updateTime": "Wednesday, 16 Dec 2026 07:00 AM",
+        "dsHeader": "10-Year T-Note Future",
+        "reportType": "Final",
+        "tradeDate": "12/16/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 316,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "106'190",
+            "high": "106'195",
+            "low": "106'075",
+            "last": "106'085A",
+            "change": "-'150",
+            "settle": "106'120",
+            "volume": "3,723",
+            "openInterest": "54,264"
+          },
+          {
+            "month": "MAR 27",
+            "open": "106'220",
+            "high": "106'230",
+            "low": "106'025",
+            "last": "106'035",
+            "change": "-'155",
+            "settle": "106'080",
+            "volume": "1,637,964",
+            "openInterest": "6,260,632"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'190",
+            "high": "106'190",
+            "low": "106'010",
+            "last": "106'020A",
+            "change": "-'155",
+            "settle": "106'060",
+            "volume": "279",
+            "openInterest": "321"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "1,641,966",
+            "openInterest": "6,315,217"
+          }
+        ],
+        "updateTime": "Thursday, 17 Dec 2026 07:00 AM",
+        "dsHeader": "10-Year T-Note Future",
+        "reportType": "Final",
+        "tradeDate": "12/17/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 316,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "106'095",
+            "high": "106'125",
+            "low": "106'080A",
+            "last": "106'105",
+            "change": "-'015",
+            "settle": "106'105",
+            "volume": "906",
+            "openInterest": "50,940"
+          },
+          {
+            "month": "MAR 27",
+            "open": "106'035",
+            "high": "106'090",
+            "low": "106'030",
+            "last": "106'065",
+            "change": "-'015",
+            "settle": "106'065",
+            "volume": "1,217,061",
+            "openInterest": "6,300,532"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'030",
+            "high": "106'070",
+            "low": "106'015",
+            "last": "106'025B",
+            "change": "-'015",
+            "settle": "106'045",
+            "volume": "282",
+            "openInterest": "376"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "1,218,249",
+            "openInterest": "6,351,848"
+          }
+        ],
+        "updateTime": "Friday, 18 Dec 2026 07:00 AM",
+        "dsHeader": "10-Year T-Note Future",
+        "reportType": "Final",
+        "tradeDate": "12/18/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 307,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "108'11",
+            "high": "108'29B",
+            "low": "108'00A",
+            "last": "108'28",
+            "change": "+'10",
+            "settle": "108'23",
+            "volume": "736",
+            "openInterest": "42,753"
+          },
+          {
+            "month": "MAR 27",
+            "open": "107'23",
+            "high": "108'14",
+            "low": "107'14",
+            "last": "108'13",
+            "change": "+'12",
+            "settle": "108'08",
+            "volume": "306,089",
+            "openInterest": "1,848,244"
+          },
+          {
+            "month": "JUN 27",
+            "open": "-",
+            "high": "107'31B",
+            "low": "107'04A",
+            "last": "107'04A",
+            "change": "+'12",
+            "settle": "107'28",
+            "volume": "0",
+            "openInterest": "156"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "306,825",
+            "openInterest": "1,891,153"
+          }
+        ],
+        "updateTime": "Monday, 14 Dec 2026 07:00 AM",
+        "dsHeader": "U.S. Treasury Bond Future",
+        "reportType": "Final",
+        "tradeDate": "12/14/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 307,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "108'26",
+            "high": "108'31B",
+            "low": "108'13A",
+            "last": "108'17B",
+            "change": "+'02",
+            "settle": "108'25",
+            "volume": "465",
+            "openInterest": "42,753"
+          },
+          {
+            "month": "MAR 27",
+            "open": "108'13",
+            "high": "108'17",
+            "low": "107'28",
+            "last": "108'09",
+            "change": "+'02",
+            "settle": "108'10",
+            "volume": "389,708",
+            "openInterest": "1,860,789"
+          },
+          {
+            "month": "JUN 27",
+            "open": "107'23",
+            "high": "108'02B",
+            "low": "107'18A",
+            "last": "107'21B",
+            "change": "+'02",
+            "settle": "107'30",
+            "volume": "8",
+            "openInterest": "156"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "390,181",
+            "openInterest": "1,903,698"
+          }
+        ],
+        "updateTime": "Tuesday, 15 Dec 2026 07:00 AM",
+        "dsHeader": "U.S. Treasury Bond Future",
+        "reportType": "Final",
+        "tradeDate": "12/15/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 307,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "109'00",
+            "high": "109'00",
+            "low": "107'24A",
+            "last": "107'28A",
+            "change": "-'25",
+            "settle": "108'00",
+            "volume": "259",
+            "openInterest": "42,748"
+          },
+          {
+            "month": "MAR 27",
+            "open": "108'09",
+            "high": "108'18",
+            "low": "107'06",
+            "last": "107'10",
+            "change": "-'26",
+            "settle": "107'16",
+            "volume": "409,167",
+            "openInterest": "1,853,323"
+          },
+          {
+            "month": "JUN 27",
+            "open": "107'11",
+            "high": "108'03B",
+            "low": "106'28A",
+            "last": "106'30A",
+            "change": "-'26",
+            "settle": "107'04",
+            "volume": "4",
+            "openInterest": "157"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "409,430",
+            "openInterest": "1,896,228"
+          }
+        ],
+        "updateTime": "Wednesday, 16 Dec 2026 07:00 AM",
+        "dsHeader": "U.S. Treasury Bond Future",
+        "reportType": "Final",
+        "tradeDate": "12/16/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 307,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "107'16",
+            "high": "107'16",
+            "low": "106'29A",
+            "last": "107'02B",
+            "change": "-'29",
+            "settle": "107'03",
+            "volume": "1,771",
+            "openInterest": "42,679"
+          },
+          {
+            "month": "MAR 27",
+            "open": "107'10",
+            "high": "107'12",
+            "low": "106'09",
+            "last": "106'12",
+            "change": "-'31",
+            "settle": "106'17",
+            "volume": "436,604",
+            "openInterest": "1,840,310"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'12",
+            "high": "106'12",
+            "low": "106'00",
+            "last": "106'00",
+            "change": "-'31",
+            "settle": "106'05",
+            "volume": "3",
+            "openInterest": "159"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "438,378",
+            "openInterest": "1,883,148"
+          }
+        ],
+        "updateTime": "Thursday, 17 Dec 2026 07:00 AM",
+        "dsHeader": "U.S. Treasury Bond Future",
+        "reportType": "Final",
+        "tradeDate": "12/17/2026",
+        "empty": false
+      }
+    },
+    {
+      "product": 307,
+      "data": {
+        "settlements": [
+          {
+            "month": "DEC 26",
+            "open": "107'00",
+            "high": "107'03",
+            "low": "106'28",
+            "last": "107'03A",
+            "change": "-'01",
+            "settle": "107'02",
+            "volume": "466",
+            "openInterest": "41,132"
+          },
+          {
+            "month": "MAR 27",
+            "open": "106'12",
+            "high": "106'19",
+            "low": "106'09",
+            "last": "106'16",
+            "change": "-'02",
+            "settle": "106'15",
+            "volume": "262,723",
+            "openInterest": "1,836,208"
+          },
+          {
+            "month": "JUN 27",
+            "open": "106'02",
+            "high": "106'04",
+            "low": "105'31A",
+            "last": "106'04A",
+            "change": "-'02",
+            "settle": "106'03",
+            "volume": "2",
+            "openInterest": "160"
+          },
+          {
+            "month": "Total",
+            "open": "-",
+            "high": "-",
+            "low": "-",
+            "last": "-",
+            "change": "0",
+            "settle": "-",
+            "volume": "263,191",
+            "openInterest": "1,877,500"
+          }
+        ],
+        "updateTime": "Friday, 18 Dec 2026 07:00 AM",
+        "dsHeader": "U.S. Treasury Bond Future",
+        "reportType": "Final",
+        "tradeDate": "12/18/2026",
+        "empty": false
+      }
+    }
+  ]
+}
