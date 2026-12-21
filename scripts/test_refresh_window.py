@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from shutil import copyfile
 from unittest.mock import patch
 
 import refresh_window as r
@@ -12,6 +13,8 @@ import weekly_snapshot
 
 MON=dt.date(2026,12,14)
 FRI=dt.date(2026,12,11)
+FROZEN_DEC14=treasury.ROOT/'snapshots'/'2026-12-14.json'
+TREASURY_FIXTURE_FILES=('2026-11-13.json','2026-11-20.json','2026-11-27.json','2026-12-04.json','2026-12-11.json')
 
 def instant(s):
     return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
@@ -28,7 +31,7 @@ class RefreshWindow(unittest.TestCase):
         start='2026-12-15T10:14:13Z'
         now=instant('2026-12-15T10:14:25Z')
         self.assertEqual(r.monday_for_publish(now,r.MONDAY_CRON,start), MON)
-        doc=json.loads((treasury.ROOT/'data.json').read_text())
+        doc=json.loads(FROZEN_DEC14.read_text())['data']
         snap=weekly_snapshot.create(doc,None,now.astimezone(r.TZ),'monday','fixture',snapshot_date=MON)
         self.assertEqual(snap['snapshot_date'],'2026-12-14')
         self.assertEqual(snap['captured_at'],'2026-12-15T02:14:25-08:00')
@@ -69,13 +72,19 @@ class RefreshWindow(unittest.TestCase):
         with self.assertRaises(ValueError):r.scheduled_identity({**env,'GITHUB_EVENT_NAME':'workflow_dispatch'})
 
     def test_completed_week_cutoff(self):
-        doc=json.loads((treasury.ROOT/'data.json').read_text())
+        doc=json.loads(FROZEN_DEC14.read_text())['data']
         with patch.object(weekly_overlay,'wgc_weekly_gold',return_value=[('2026-12-11',3759.29),('2026-12-18',9999)]), patch.object(weekly_overlay,'PRICE_ROWS',{}), patch.object(weekly_overlay,'RATE_ROWS',{'ust10':('fixture',lambda:[('2026-12-11',4.2),('2026-12-16',9.9)])}):
             weekly_overlay.apply(doc,log=lambda x:None,completed_through=FRI)
         rows={p['id']:p for p in doc['items']+doc.get('more',[])}
         self.assertEqual(rows['gold']['points'][-1][0],'2026-12-11')
         self.assertEqual(rows['ust10']['points'][-1][0],'2026-12-11')
-        treasury.apply(doc,log=lambda x:None,now=instant('2026-12-15T10:14:25Z'),completed_through=FRI)
+        # The clock is fixed to Dec 15, so limit this test to its historical input vintage.
+        # Production still reads and validates the actual input directory.
+        with tempfile.TemporaryDirectory() as td:
+            for name in TREASURY_FIXTURE_FILES:
+                copyfile(treasury.ROOT/'inputs'/'treasury'/name, Path(td)/name)
+            treasury.apply(doc,log=lambda x:None,now=instant('2026-12-15T10:14:25Z'),
+                           inputs_dir=td,completed_through=FRI)
         rows={p['id']:p for p in doc['more_v3']}
         for id,q in [('zn',106.321875),('zb',107.05)]:
             self.assertEqual([p[0] for p in rows[id]['points']],['2026-11-13','2026-11-20','2026-12-04','2026-12-11'])
